@@ -1,0 +1,242 @@
+[
+  {
+    "id": "q001",
+    "type": "file_role",
+    "difficulty": "easy",
+    "query": "memory.py 负责什么",
+    "expected_file": "memory.py",
+    "expected_symbols": []
+  },
+  {
+    "id": "q002",
+    "type": "file_role",
+    "difficulty": "easy",
+    "query": "session.py 负责保存什么数据",
+    "expected_file": "session.py",
+    "expected_symbols": []
+  },
+  {
+    "id": "q003",
+    "type": "file_role",
+    "difficulty": "easy",
+    "query": "ast_guard.py 是用来做什么的",
+    "expected_file": "ast_guard.py",
+    "expected_symbols": []
+  },
+  {
+    "id": "q004",
+    "type": "file_role",
+    "difficulty": "easy",
+    "query": "ast_chunker.py 的作用是什么",
+    "expected_file": "ast_chunker.py",
+    "expected_symbols": []
+  },
+  {
+    "id": "q005",
+    "type": "file_role",
+    "difficulty": "medium",
+    "query": "agent.py 负责工具调用和模型主循环吗",
+    "expected_file": "agent.py",
+    "expected_symbols": []
+  },
+  {
+    "id": "q006",
+    "type": "file_role",
+    "difficulty": "medium",
+    "query": "哪个文件管理长期记忆和 memory index",
+    "expected_file": "memory.py",
+    "expected_symbols": []
+  },
+  {
+    "id": "q007",
+    "type": "file_role",
+    "difficulty": "medium",
+    "query": "哪个文件提供会话 resume 所需的 JSON 持久化",
+    "expected_file": "session.py",
+    "expected_symbols": []
+  },
+  {
+    "id": "q008",
+    "type": "file_role",
+    "difficulty": "medium",
+    "query": "哪个文件把 Python 代码切成函数和类",
+    "expected_file": "ast_chunker.py",
+    "expected_symbols": []
+  },
+  {
+    "id": "q009",
+    "type": "symbol_location",
+    "difficulty": "easy",
+    "query": "Agent 主循环在哪里",
+    "expected_file": "agent.py",
+    "expected_symbols": ["Agent._chat_openai", "Agent._chat_anthropic"]
+  },
+  {
+    "id": "q010",
+    "type": "symbol_location",
+    "difficulty": "easy",
+    "query": "check_edit 做了哪些检查",
+    "expected_file": "ast_guard.py",
+    "expected_symbols": ["check_edit"]
+  },
+  {
+    "id": "q011",
+    "type": "symbol_location",
+    "difficulty": "easy",
+    "query": "CodeChunk metadata 有哪些字段",
+    "expected_file": "ast_chunker.py",
+    "expected_symbols": ["CodeChunk", "CodeChunk.to_dict", "CodeChunk.to_document"]
+  },
+  {
+    "id": "q012",
+    "type": "symbol_location",
+    "difficulty": "easy",
+    "query": "save_session load_session 如何工作",
+    "expected_file": "session.py",
+    "expected_symbols": ["save_session", "load_session"]
+  },
+  {
+    "id": "q013",
+    "type": "symbol_location",
+    "difficulty": "easy",
+    "query": "list_sessions 返回什么",
+    "expected_file": "session.py",
+    "expected_symbols": ["list_sessions"]
+  },
+  {
+    "id": "q014",
+    "type": "symbol_location",
+    "difficulty": "medium",
+    "query": "哪个函数检查 Python 语法是否正确",
+    "expected_file": "ast_guard.py",
+    "expected_symbols": ["check_syntax"]
+  },
+  {
+    "id": "q015",
+    "type": "symbol_location",
+    "difficulty": "medium",
+    "query": "哪个函数提取 functions 和 classes",
+    "expected_file": "ast_guard.py",
+    "expected_symbols": ["extract_symbols"]
+  },
+  {
+    "id": "q016",
+    "type": "symbol_location",
+    "difficulty": "medium",
+    "query": "哪个函数把 Python code 转成 CodeChunk 列表",
+    "expected_file": "ast_chunker.py",
+    "expected_symbols": ["chunk_python_code"]
+  },
+  {
+    "id": "q017",
+    "type": "cross_file_flow",
+    "difficulty": "medium",
+    "query": "用户会话如何保存并在 Agent 中恢复",
+    "expected_file": "agent.py",
+    "expected_symbols": ["Agent.restore_session", "Agent._auto_save"]
+  },
+  {
+    "id": "q018",
+    "type": "cross_file_flow",
+    "difficulty": "medium",
+    "query": "工具调用结果如何进入下一轮上下文",
+    "expected_file": "agent.py",
+    "expected_symbols": ["Agent._chat_openai", "Agent._chat_anthropic"]
+  },
+  {
+    "id": "q019",
+    "type": "cross_file_flow",
+    "difficulty": "medium",
+    "query": "上下文压缩流水线在哪里触发",
+    "expected_file": "agent.py",
+    "expected_symbols": ["Agent._run_compression_pipeline", "Agent._check_and_compact"]
+  },
+  {
+    "id": "q020",
+    "type": "cross_file_flow",
+    "difficulty": "medium",
+    "query": "长期记忆如何异步预取并注入对话",
+    "expected_file": "memory.py",
+    "expected_symbols": ["start_memory_prefetch", "format_memories_for_injection"]
+  },
+  {
+    "id": "q021",
+    "type": "cross_file_flow",
+    "difficulty": "hard",
+    "query": "大工具结果如何被持久化以降低上下文压力",
+    "expected_file": "agent.py",
+    "expected_symbols": ["Agent._persist_large_result"]
+  },
+  {
+    "id": "q022",
+    "type": "cross_file_flow",
+    "difficulty": "hard",
+    "query": "stale tool result 是如何被裁剪的",
+    "expected_file": "agent.py",
+    "expected_symbols": ["Agent._snip_stale_results_anthropic", "Agent._snip_stale_results_openai"]
+  },
+  {
+    "id": "q023",
+    "type": "detail_fact",
+    "difficulty": "easy",
+    "query": "MemoryEntry 有哪些字段",
+    "expected_file": "memory.py",
+    "expected_symbols": ["MemoryEntry"]
+  },
+  {
+    "id": "q024",
+    "type": "detail_fact",
+    "difficulty": "easy",
+    "query": "MemoryHeader 记录哪些头部信息",
+    "expected_file": "memory.py",
+    "expected_symbols": ["MemoryHeader"]
+  },
+  {
+    "id": "q025",
+    "type": "detail_fact",
+    "difficulty": "medium",
+    "query": "check_mtime 如何判断文件被外部修改",
+    "expected_file": "ast_guard.py",
+    "expected_symbols": ["check_mtime"]
+  },
+  {
+    "id": "q026",
+    "type": "detail_fact",
+    "difficulty": "medium",
+    "query": "get_latest_session_id 如何选择最近会话",
+    "expected_file": "session.py",
+    "expected_symbols": ["get_latest_session_id"]
+  },
+  {
+    "id": "q027",
+    "type": "distractor",
+    "difficulty": "medium",
+    "query": "Java AST chunker 支持在哪里实现",
+    "expected_file": "ast_chunker.py",
+    "expected_symbols": ["chunk_python_code"]
+  },
+  {
+    "id": "q028",
+    "type": "distractor",
+    "difficulty": "medium",
+    "query": "数据库会话表在哪里定义",
+    "expected_file": "session.py",
+    "expected_symbols": ["save_session", "load_session"]
+  },
+  {
+    "id": "q029",
+    "type": "distractor",
+    "difficulty": "medium",
+    "query": "AST Guard 是否直接运行 pytest",
+    "expected_file": "ast_guard.py",
+    "expected_symbols": ["check_edit"]
+  },
+  {
+    "id": "q030",
+    "type": "distractor",
+    "difficulty": "hard",
+    "query": "RAGFlow 的 chunker 在这个 baseline 里如何替换",
+    "expected_file": "ast_chunker.py",
+    "expected_symbols": ["chunk_python_code", "CodeChunk"]
+  }
+]
