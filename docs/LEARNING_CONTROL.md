@@ -1,5 +1,7 @@
 # CodeContext-Agent 学习总控
 
+> 2026-05-24 补充：后续学习除了 RAG/Agent 主线，还要固定覆盖开发岗工程能力：系统设计、性能与成本优化、并发、日志、监控、部署、故障排查和 ROI 评估。详细映射见 `docs/ENGINEERING_SKILL_MAP.md`，每日检查卡见 `docs/notion/ENGINEERING_CHECKLIST.md`。
+
 日期：2026-05-24
 
 这个文件是后续学习的唯一总控入口。每天开始前先看这里，避免在实验中间偏离主线。
