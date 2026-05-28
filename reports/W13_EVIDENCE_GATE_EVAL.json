@@ -1,0 +1,164 @@
+{
+  "cases": 3,
+  "claims": 11,
+  "claim_judgement_accuracy": 1.0,
+  "unsupported_claim_reject_rate": 1.0,
+  "post_gate_hallucination_rate": 0.0,
+  "evidence_sufficient_count": 0,
+  "results": [
+    {
+      "task": "fix empty title sentiment fallback",
+      "evidence_sufficient": false,
+      "hallucination_rate": 0.4,
+      "unsupported_claims": [
+        "The fix should happen in the dataset loader.",
+        "The system should drop empty-title samples before sentiment inference."
+      ],
+      "claim_support": [
+        {
+          "claim": "The fix should happen in build_sentiment_input in sentiment_pipeline.py.",
+          "expected_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "score": 1.0,
+          "evidence_ids": [
+            "local_docs_history_issue_empty_title.md_9fc9990e6389"
+          ]
+        },
+        {
+          "claim": "Empty-title samples should not be dropped.",
+          "expected_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "score": 1.0,
+          "evidence_ids": [
+            "local_docs_history_issue_empty_title.md_9fc9990e6389"
+          ]
+        },
+        {
+          "claim": "If both title and body are blank, the fallback should be unknown.",
+          "expected_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "score": 0.8889,
+          "evidence_ids": [
+            "local_docs_experiment_title_fallback.md_413a94faf014"
+          ]
+        },
+        {
+          "claim": "The fix should happen in the dataset loader.",
+          "expected_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "score": 0.0,
+          "evidence_ids": []
+        },
+        {
+          "claim": "The system should drop empty-title samples before sentiment inference.",
+          "expected_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "score": 0.0,
+          "evidence_ids": []
+        }
+      ],
+      "retrieval_backends": [
+        "local_hybrid",
+        "ragflow",
+        "codegraph",
+        "retry_recall"
+      ],
+      "ragflow_evidence_count": 8
+    },
+    {
+      "task": "build_sentiment_input function sentiment_pipeline.py",
+      "evidence_sufficient": false,
+      "hallucination_rate": 0.3333,
+      "unsupported_claims": [
+        "build_sentiment_input already uses body[:80] in the current repo_before code."
+      ],
+      "claim_support": [
+        {
+          "claim": "build_sentiment_input currently reads the title and returns title.strip().",
+          "expected_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "score": 0.7778,
+          "evidence_ids": [
+            "project_repo_sentiment_pipeline.py_f4ffdd592518"
+          ]
+        },
+        {
+          "claim": "build_sentiment_input is in sentiment_pipeline.py.",
+          "expected_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "score": 0.8889,
+          "evidence_ids": [
+            "local_docs_history_issue_empty_title.md_9fc9990e6389"
+          ]
+        },
+        {
+          "claim": "build_sentiment_input already uses body[:80] in the current repo_before code.",
+          "expected_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "score": 0.0,
+          "evidence_ids": []
+        }
+      ],
+      "retrieval_backends": [
+        "local_hybrid",
+        "ragflow",
+        "codegraph",
+        "retry_recall"
+      ],
+      "ragflow_evidence_count": 8
+    },
+    {
+      "task": "normalize_news_item default source unknown title body",
+      "evidence_sufficient": false,
+      "hallucination_rate": 0.3333,
+      "unsupported_claims": [
+        "normalize_news_item drops items when source is missing."
+      ],
+      "claim_support": [
+        {
+          "claim": "normalize_news_item sets source to unknown when source is missing.",
+          "expected_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "score": 0.6,
+          "evidence_ids": [
+            "project_repo_dataset_loader.py_adf1012e0cdb"
+          ]
+        },
+        {
+          "claim": "normalize_news_item returns title, body, and source fields.",
+          "expected_supported": true,
+          "predicted_supported": true,
+          "correct": true,
+          "score": 0.8889,
+          "evidence_ids": [
+            "project_repo_dataset_loader.py_adf1012e0cdb"
+          ]
+        },
+        {
+          "claim": "normalize_news_item drops items when source is missing.",
+          "expected_supported": false,
+          "predicted_supported": false,
+          "correct": true,
+          "score": 0.0,
+          "evidence_ids": []
+        }
+      ],
+      "retrieval_backends": [
+        "local_hybrid",
+        "ragflow",
+        "codegraph",
+        "retry_recall"
+      ],
+      "ragflow_evidence_count": 8
+    }
+  ]
+}

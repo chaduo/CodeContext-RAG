@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-05-26T09:51:31.948079+00:00",
+  "knowledge_dir": "D:\\Desktop\\研1\\实习准备\\agent开发\\项目\\agentic-rag\\eval-harness\\cases\\case_004_empty_title_sentiment\\knowledge",
+  "repo_dir": "D:\\Desktop\\研1\\实习准备\\agent开发\\项目\\agentic-rag\\eval-harness\\cases\\case_004_empty_title_sentiment\\repo_before",
+  "project": "news-public-opinion",
+  "entry_count": 2,
+  "symbol_catalog_count": 3,
+  "entries": [
+    {
+      "doc_id": "experiment_title_fallback",
+      "title": "Experiment Note: title fallback strategy",
+      "source_type": "experiment",
+      "source_uri": "experiment_title_fallback.md",
+      "project": "news-public-opinion",
+      "module": "",
+      "status": "active",
+      "tags": [
+        "2025-03-title-fallback",
+        "body-preview",
+        "data-quality",
+        "empty-title",
+        "experiment",
+        "fallback",
+        "news-public-opinion",
+        "sentiment"
+      ],
+      "linked_symbols": [
+        "sentiment_pipeline.py::build_sentiment_input",
+        "dataset_loader.py::normalize_news_item"
+      ],
+      "content_hash": "92b261f0c08430b0bfe0739aeb1f5998dd9252988ffaa3bad994a982d182d864",
+      "created_at": "2026-05-25T14:49:52.751124+00:00",
+      "updated_at": "2026-05-25T14:49:52.752124+00:00",
+      "parser": "local_fs_v1",
+      "chunk_count": 1,
+      "constraints": [
+        "2. Use `\"unknown\"` for the sentiment model input.",
+        "The best behavior was to use `body[:80]` after trimming whitespace. If both title and body are blank, use `\"unknown\"`."
+      ],
+      "chunks": [
+        {
+          "chunk_id": 0,
+          "heading": "Experiment Note: title fallback strategy",
+          "constraint_count": 2,
+          "content_preview": "# Experiment Note: title fallback strategy\n\nProject: news-public-opinion\nExperiment: 2025-03-title-fallback\n\nWe compared three fallback strategies for empty news titles:\n\n1. Drop the sample.\n2. Use `\"unknown\"` for the sentiment model input."
+        }
+      ]
+    },
+    {
+      "doc_id": "history_issue_empty_title",
+      "title": "History Issue: empty title sentiment crash",
+      "source_type": "issue",
+      "source_uri": "history_issue_empty_title.md",
+      "project": "news-public-opinion",
+      "module": "sentiment",
+      "status": "active",
+      "tags": [
+        "active",
+        "data-quality",
+        "empty-title",
+        "issue",
+        "news-public-opinion",
+        "sentiment"
+      ],
+      "linked_symbols": [
+        "dataset_loader.py::should_keep_item",
+        "dataset_loader.py::normalize_news_item",
+        "sentiment_pipeline.py::build_sentiment_input"
+      ],
+      "content_hash": "f41ed082bbab9b7e47ef4b934e7a7972f5a7ea8fc5de247326efd12efd523024",
+      "created_at": "2026-05-25T14:49:52.429567+00:00",
+      "updated_at": "2026-05-25T14:49:52.429567+00:00",
+      "parser": "local_fs_v1",
+      "chunk_count": 1,
+      "constraints": [
+        "Do not drop empty-title samples.",
+        "The fix should happen in the sentiment input builder, not in the dataset loader."
+      ],
+      "chunks": [
+        {
+          "chunk_id": 0,
+          "heading": "History Issue: empty title sentiment crash",
+          "constraint_count": 2,
+          "content_preview": "# History Issue: empty title sentiment crash\n\nProject: news-public-opinion\nModule: sentiment\nStatus: active\n\nSeveral crawled news items have an empty `title` field. A previous quick fix dropped these samples before sentiment inference, but "
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+project_id: news-opinion-analysis
+
+terms:
+  empty_title:
+    aliases:
+      - empty title
+      - empty-title
+      - 空标题
+      - 标题为空
+    expansions:
+      - title fallback
+      - body preview
+      - body[:80]
+      - unknown
+      - do not drop samples
+    related_symbols:
+      - build_sentiment_input
+    related_files:
+      - sentiment_pipeline.py
+  sentiment_input:
+    aliases:
+      - sentiment input
+      - sentiment model input
+      - 情感输入
+      - 舆情情感
+    expansions:
+      - build_sentiment_input
+      - sentiment_pipeline.py
+      - article body preview
+    related_symbols:
+      - build_sentiment_input
+    related_files:
+      - sentiment_pipeline.py
+  dataset_loader:
+    aliases:
+      - dataset loader
+      - loader
+      - 数据集加载
+    expansions:
+      - normalize_news_item
+      - should_keep_item
+      - source default
+    related_symbols:
+      - normalize_news_item
+      - should_keep_item
+    related_files:
+      - dataset_loader.py
+
+intents:
+  bug_fix:
+    cues:
+      - fix
+      - 修复
+      - failed
+      - failing
+      - bug
+      - crash
+      - fallback
+      - pytest
+    required_evidence:
+      - code_symbol
+      - historical_decision
+    preferred_asset_types:
+      - issue
+      - experiment
+      - code_symbol
+      - harness_report
+      - codegraph_trace
+  code_question:
+    cues:
+      - function
+      - class
+      - symbol
+      - trace
+      - caller
+      - callee
+      - impact
+      - 函数
+      - 调用
+    required_evidence:
+      - code_symbol
+    preferred_asset_types:
+      - code_symbol
+      - codegraph_trace
+      - issue
+      - experiment
+  experiment_question:
+    cues:
+      - experiment
+      - result
+      - why
+      - decision
+      - 论文
+      - 实验
+      - 为什么
+    required_evidence:
+      - historical_decision
+    preferred_asset_types:
+      - experiment
+      - issue
+      - paper_note
+      - code_symbol

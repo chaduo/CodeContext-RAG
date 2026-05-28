@@ -52,15 +52,26 @@ RAG 可以先按这一条线理解：
 .(txt|py|js|java|c|cpp|h|php|go|ts|sh|cs|kt|sql)
 ```
 
-  - `.py` 当前走 `TxtParser()`，再经过 `naive_merge()` 和 `tokenize_chunks()`。
-- 我能插入的方式：
-  - 方案 A：在 `naive.chunk()` 中单独判断 `.py`，调用 W1 的 `ast_chunker.py`。
-  - 方案 B：新增一个 parser 类型，例如 `code_ast`，注册到 `FACTORY`，让知识库选择“代码结构化切块”。
-  - 方案 C：先不改 RAGFlow，离线把 AST chunker 输出成 Markdown/JSON，再上传到 RAGFlow。
+  - `.py` 已经在 `naive.chunk()` 中接入 Python AST symbol chunker。
+  - 触发条件是文件名以 `.py` 结尾，并且 `parser_config.code_ast_chunk=True`。目前默认开启。
+  - AST chunker 会提取 class、function、method，生成包含 `File`、`Symbol`、`Type`、`Lines`、`ParentClass` 的文本块。
+  - AST chunker 的输出仍然交给 RAGFlow 原有 `tokenize_chunks()`，因此后续 embedding、索引、检索链路不用改。
+- fallback 逻辑：
+  - 如果 `.py` 语法错误，捕获 `SyntaxError`，记录 warning，然后回退到 `TxtParser()`。
+  - 如果 AST chunker 运行异常，记录 warning，然后回退到 `TxtParser()`。
+  - 如果 `parser_config.code_ast_chunk=False`，直接走 RAGFlow 默认文本 chunk。
+  - 非 Python 文本/代码文件，例如 `.txt`、`.js`、`.java`，仍然走默认 `TxtParser()`。
 - 风险：
   - RAGFlow 的 chunk dict 字段不只是 `content`，还要包含 `content_with_weight`、`docnm_kwd` 等索引字段。
   - AST chunker 只覆盖 Python，不能直接覆盖 Go、JS、Java。
   - 代码文件太短时，AST 切块可能比朴素切块收益不明显。
+- 已验证结果：
+  - `sample_agent.py` 上传后生成 4 个 symbol chunk：`Agent`、`Agent.run`、`Agent.plan`、`fetch_data`。
+  - Retrieval Test 中 `Agent.run` 和 `fetch_data` 都做到 `symbol_hit@1`。
+  - Chat 绑定正确知识库后，可以回答 `Agent.run` 位于 `sample_agent.py` 的 2-3 行。
+  - Ablation 对比：`code_ast_chunk=True` 生成 4 个带 symbol metadata 的 chunk；`code_ast_chunk=False` 生成 1 个普通文本 chunk。
+  - 坏语法 `broken.py` 验证：触发 `Python AST chunker fallback` warning，最终 `chunks=1`、`has_symbol=False`、callback 为 `Finish parsing.`。
+  - `.txt` 非影响验证：`note.txt` 最终 `chunks=1`、`has_symbol=False`、callback 为 `Finish parsing.`，没有进入 AST chunker。
 - W2 二开价值：
   - 让 `memory.py`、`session.py`、`agent.py` 按函数/类召回，而不是按固定 token 切碎。
   - metadata 可以带 `symbol_name`、`symbol_type`、`start_line`、`end_line`，方便回答“某函数在哪里”。

@@ -27,6 +27,36 @@
 
 > 这不是一个普通 RAG demo，而是一个围绕私有项目协作、代码检索、Agent 编码、安全编辑、自动评测和生产化观测构建的完整工程系统。
 
+## 0.1 主线约束
+
+后续所有学习和开发都围绕四类约束推进：
+
+| 约束 | 本项目中的含义 | 面试时要讲清楚 |
+| --- | --- | --- |
+| 业务场景 | 实验室私有代码、论文、实验记录分散，新同学上手慢 | 用户是谁、痛点是什么、为什么不能用纯云端工具 |
+| 准确率 | 普通 RAG 只能粗粒度命中文件，代码问题需要函数/类级定位 | 为什么做 AST chunk、file_hit 和 symbol_hit 怎么证明 |
+| 性能/成本 | 本地模型和私有部署不能每次整仓扫描或塞大上下文 | token、latency、cache、top-k、增量索引怎么考虑 |
+| 安全/可验证 | Agent patch 可能语法错误、误删结构、覆盖用户修改 | AST Guard、mtime、Harness、pytest 怎么兜底 |
+
+默认技术策略：
+
+```text
+先用最小方案证明问题和收益
+  -> 再决定是否引入新框架或中间件
+  -> 每个新增模块必须绑定指标
+```
+
+因此，当前不以“接入更多框架”为目标，而以这些问题为目标：
+
+```text
+检索是否更准？
+上下文是否更短？
+延迟是否可测？
+失败是否可定位？
+修改是否可验证？
+面试是否讲得出取舍？
+```
+
 ## 1. 最终产出清单
 
 ### 1.1 项目产出
@@ -92,6 +122,18 @@
 一个实验结果：
 一个指标：
 一句面试可讲结论：
+```
+
+每天额外补一张“面试取舍卡”：
+
+```text
+业务问题：
+为什么不用更简单方案：
+为什么不用更复杂方案：
+本方案收益：
+本方案代价：
+指标或验证方式：
+面试回答：
 ```
 
 每天必须检查：
@@ -225,6 +267,18 @@ ast_metadata symbol_hit@1 11/22
 | W7 | 2026-06-29 至 2026-07-05 | CodeGraph + 本地模型 | call graph、Ollama/vLLM 实验 | 跨文件依赖、本地模型 |
 | W8 | 2026-07-06 至 2026-07-12 | 展示与求职 | README、博客、简历、讲稿 | 项目包装、系统设计 |
 
+每周必须补充的工程取舍：
+
+| 周次 | 必须讲清楚的取舍 | 必须记录的指标 |
+| --- | --- | --- |
+| W2 | 为什么在入库阶段做 AST chunk，而不是查询时让 Agent 全仓搜索 | file_hit、symbol_hit、chunk count、fallback |
+| W3 | 为什么先服务化 `/retrieve`，再谈复杂 Agent | API latency、top-k latency、error rate |
+| W4 | 为什么 AST RAG 上下文比 no RAG/token RAG 更适合 Agent 编码 | prompt_tokens、context precision、patch apply |
+| W5 | 为什么需要 Guard + Harness，而不是只相信模型输出 | bad_patch_block、false_kill、pytest_pass |
+| W6 | 为什么缓存、日志、监控是工程系统必须项 | P50/P95、cache hit、error type |
+| W7 | 为什么 CodeGraph 解决跨文件问题，为什么本地模型需要更强上下文供给 | cross-file hit、latency、token |
+| W8 | 如何把业务问题、技术取舍、指标、失败 case 讲成完整项目 | 3 分钟讲稿、10 个问题回答 |
+
 ## 6. W2：RAGFlow AST Chunker
 
 时间：2026-05-25 至 2026-05-31
@@ -239,12 +293,14 @@ ast_metadata symbol_hit@1 11/22
 
 - RAG chunking strategy。
 - 为什么代码不同于普通文档。
+- 业务约束如何影响 chunker 设计。
 
 任务：
 
 - 写 `reports/W1_REVIEW.md`。
 - 写 `docs/DESIGN_AST_CHUNKER.md` 初稿。
 - 明确 RAGFlow 默认 chunker 对 Python 文件的处理路径。
+- 用 1 张取舍卡说明：为什么选择 AST chunker，而不是直接上更多 Agent 框架。
 
 命令：
 
@@ -257,10 +313,11 @@ git log --oneline -5
 
 - W1 成果和指标全部归档。
 - 能用 3 句话讲清楚 W2 为什么做 AST chunker。
+- 能说清楚 AST chunker 对准确率、token、时延和二开风险的影响。
 
 面试句：
 
-> 普通 RAG 对代码的切块缺少结构语义，所以我把代码按 AST 函数和类切分，并在 metadata 中保留 symbol 和行号。
+> 普通 RAG 对代码的切块缺少结构语义，所以我把代码按 AST 函数和类切分，并在 metadata 中保留 symbol 和行号。这样查询时可以直接召回相关函数，而不是让 Agent 读取整文件，能同时提升定位准确率并减少无关上下文。
 
 ### Day 2：RAGFlow chunker hook 精读
 
@@ -275,14 +332,16 @@ git log --oneline -5
 - 精读 `rag/svr/task_executor.py::build_chunks`。
 - 精读 `rag/app/naive.py::chunk`。
 - 标出 `.py` 文件进入哪个 parser。
+- 记录 AST hook 的 fallback 行为和对默认文件类型的影响。
 
 验收：
 
 - 至少 2 个 chunker hook 写清楚输入、输出、风险。
+- 能解释为什么最小侵入接入比大改索引 schema 更稳。
 
 面试句：
 
-> 我先定位 RAGFlow 文档解析后进入 chunk 的位置，再设计最小侵入的 AST chunker 接入方案。
+> 我先定位 RAGFlow 文档解析后进入 chunk 的位置，再设计最小侵入的 AST chunker 接入方案。`.py` 文件优先走 AST，语法错误或空 symbol 文件回退默认文本解析，避免影响 RAGFlow 原有稳定性。
 
 ### Day 3：AST chunker schema 定稿
 
@@ -291,6 +350,7 @@ git log --oneline -5
 - metadata schema。
 - parent symbol。
 - line span。
+- metadata 对 citation、编辑定位和延迟的影响。
 
 任务：
 
@@ -298,6 +358,7 @@ git log --oneline -5
 - 增加 `parent_class`。
 - 增加 method 符号名，如 `Agent._chat_openai`。
 - 更新 eval set 中 expected_symbols。
+- 记录 metadata 是否放入索引字段，还是先写入 `content_with_weight`。
 
 验收：
 
@@ -306,7 +367,7 @@ git log --oneline -5
 
 面试句：
 
-> 对代码 RAG 来说，metadata 不是附属信息，而是后续引用、定位、编辑和评测的基础。
+> 对代码 RAG 来说，metadata 不是附属信息，而是后续引用、定位、编辑和评测的基础。先把 metadata 写入 `content_with_weight` 可以复用 RAGFlow 原链路，后续再根据需要升级成真正的索引字段。
 
 ### Day 4：RAGFlow AST 接入设计
 

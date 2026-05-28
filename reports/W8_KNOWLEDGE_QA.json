@@ -1,0 +1,110 @@
+{
+  "ok": true,
+  "manifest_check": {
+    "manifest_path": "D:\\Desktop\\研1\\实习准备\\agent开发\\项目\\agentic-rag\\eval-harness\\cases\\case_004_empty_title_sentiment\\knowledge\\manifest.json",
+    "manifest_exists": true,
+    "entry_count": 2,
+    "missing_files": [],
+    "hash_mismatches": [],
+    "missing_metadata": [],
+    "inactive_entries": [],
+    "ok": true
+  },
+  "qa": {
+    "case": "case_004_empty_title_sentiment",
+    "mode": "doc_rag_plus_ast",
+    "top_k": 3,
+    "question": "# Issue\n\nNews sentiment inference crashes or drops samples when a news title is empty.\n\nFix the sentiment input builder so empty-title samples are still kept. Use the project history and experiment notes before deciding the fallback behavior.",
+    "doc_recall": 1.0,
+    "symbol_recall": 1.0,
+    "linked_symbol_recall": 1.0,
+    "constraint_recall": 1.0,
+    "hits": {
+      "docs": [
+        "experiment_title_fallback.md",
+        "history_issue_empty_title.md"
+      ],
+      "symbols": [
+        "build_sentiment_input"
+      ],
+      "linked_symbols": [
+        "sentiment_pipeline.py::build_sentiment_input"
+      ],
+      "constraints": [
+        "Do not drop empty-title samples",
+        "body[:80]",
+        "unknown"
+      ]
+    },
+    "returned": [
+      {
+        "file_path": "history_issue_empty_title.md",
+        "doc_id": "history_issue_empty_title",
+        "source_type": "knowledge_doc",
+        "knowledge_source_type": "issue",
+        "tags": [
+          "active",
+          "data-quality",
+          "empty-title",
+          "issue",
+          "news-public-opinion",
+          "sentiment"
+        ],
+        "linked_symbols": [
+          "dataset_loader.py::should_keep_item",
+          "dataset_loader.py::normalize_news_item",
+          "sentiment_pipeline.py::build_sentiment_input"
+        ],
+        "score": 0.638
+      },
+      {
+        "file_path": "experiment_title_fallback.md",
+        "doc_id": "experiment_title_fallback",
+        "source_type": "knowledge_doc",
+        "knowledge_source_type": "experiment",
+        "tags": [
+          "2025-03-title-fallback",
+          "body-preview",
+          "data-quality",
+          "empty-title",
+          "experiment",
+          "fallback",
+          "news-public-opinion",
+          "sentiment"
+        ],
+        "linked_symbols": [
+          "sentiment_pipeline.py::build_sentiment_input",
+          "dataset_loader.py::normalize_news_item"
+        ],
+        "score": 0.5521
+      },
+      {
+        "file_path": "sentiment_pipeline.py",
+        "doc_id": null,
+        "source_type": "code_symbol",
+        "knowledge_source_type": null,
+        "tags": [],
+        "linked_symbols": [],
+        "score": 0.1361
+      },
+      {
+        "file_path": "dataset_loader.py",
+        "doc_id": null,
+        "source_type": "code_symbol",
+        "knowledge_source_type": null,
+        "tags": [],
+        "linked_symbols": [],
+        "score": 0.0709
+      },
+      {
+        "file_path": "dataset_loader.py",
+        "doc_id": null,
+        "source_type": "code_symbol",
+        "knowledge_source_type": null,
+        "tags": [],
+        "linked_symbols": [],
+        "score": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+project_id: news-opinion-analysis
+kb_id: lab-private-kb
+
+sources:
+  - source_id: local_docs
+    source_type: local_folder
+    path: ../../eval-harness/cases/case_004_empty_title_sentiment/knowledge
+    include:
+      - "**/*.md"
+      - "**/*.txt"
+      - "**/*.pdf"
+    exclude:
+      - "**/.DS_Store"
+      - "**/~$*"
+
+  - source_id: project_repo
+    source_type: local_git_repo
+    path: ../../eval-harness/cases/case_004_empty_title_sentiment/repo_before
+    include:
+      - "**/*.py"
+      - "**/*.md"
+    exclude:
+      - "**/.git/**"
+      - "**/__pycache__/**"
+      - "**/node_modules/**"
+      - "**/.env"
+      - "**/*.pyc"
+
+  - source_id: harness_reports
+    source_type: harness_report
+    path: ../../reports
+    include:
+      - "**/*.json"
+    exclude:
+      - "**/.DS_Store"

@@ -1,0 +1,12 @@
+{
+  "expected_docs": [
+    "history_issue_empty_title.md",
+    "experiment_title_fallback.md"
+  ],
+  "expected_symbols": ["build_sentiment_input"],
+  "expected_constraints": [
+    "Do not drop empty-title samples",
+    "body[:80]",
+    "unknown"
+  ]
+}

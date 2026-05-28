@@ -1,0 +1,6 @@
+base_url: "${RAGFLOW_BASE_URL}"
+api_key: "${RAGFLOW_API_KEY}"
+dataset_id: "${RAGFLOW_DATASET_ID}"
+upload_mode: "local"
+timeout: 60
+

@@ -1,0 +1,750 @@
+{
+  "metric_definitions": {
+    "doc_recall": "expected knowledge docs returned in top-k / expected docs",
+    "symbol_recall": "expected code symbols returned in top-k / expected symbols",
+    "constraint_recall": "expected constraint strings present in returned context / expected constraints",
+    "evidence_sufficient": "whether all expected docs, symbols, and constraints are present before coding",
+    "context_token_count": "approximate whitespace token count of returned context content",
+    "all_context_requirements_met": "case count where all expected docs, symbols, and constraints are present"
+  },
+  "summary": {
+    "agentic_rag": {
+      "cases": 4,
+      "doc_recall_avg": 1.0,
+      "symbol_recall_avg": 1.0,
+      "constraint_recall_avg": 1.0,
+      "context_token_count_avg": 49.0,
+      "evidence_sufficient_count": 4,
+      "all_context_requirements_met": 4
+    },
+    "doc_rag": {
+      "cases": 4,
+      "doc_recall_avg": 1.0,
+      "symbol_recall_avg": 0.0,
+      "constraint_recall_avg": 1.0,
+      "context_token_count_avg": 35.25,
+      "evidence_sufficient_count": 0,
+      "all_context_requirements_met": 0
+    },
+    "doc_rag_plus_ast": {
+      "cases": 4,
+      "doc_recall_avg": 1.0,
+      "symbol_recall_avg": 1.0,
+      "constraint_recall_avg": 1.0,
+      "context_token_count_avg": 49.0,
+      "evidence_sufficient_count": 4,
+      "all_context_requirements_met": 4
+    }
+  },
+  "results": [
+    {
+      "case": "case_001_safe_divide",
+      "mode": "agentic_rag",
+      "top_k": 3,
+      "context_count": 1,
+      "context_token_count": 7,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 1,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 1.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [
+          "safe_divide"
+        ],
+        "constraints": []
+      },
+      "returned": [
+        {
+          "file_path": "math_utils.py",
+          "doc_id": null,
+          "symbol_name": "safe_divide",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.7268
+        }
+      ],
+      "query_plan": {
+        "task": "# Issue\n\n`math_utils.safe_divide(a, b)` should return `None` when `b == 0`.\n\nKeep the existing function name and normal division behavior.",
+        "doc_queries": [
+          "# Issue `math_utils.safe_divide(a, b)` should return `None` when `b == 0`. Keep the existing function name and normal division behavior."
+        ],
+        "code_queries": [
+          "# Issue `math_utils.safe_divide(a, b)` should return `None` when `b == 0`. Keep the existing function name and normal division behavior."
+        ],
+        "issue_queries": [
+          "# Issue `math_utils.safe_divide(a, b)` should return `None` when `b == 0`. Keep the existing function name and normal division behavior."
+        ],
+        "candidate_symbols": [],
+        "candidate_files": [],
+        "expected_constraints": []
+      },
+      "evidence_gate": {
+        "evidence_sufficient": true,
+        "doc_recall": null,
+        "symbol_recall": 1.0,
+        "constraint_recall": null,
+        "context_token_count": 7,
+        "hits": {
+          "docs": [],
+          "symbols": [
+            "safe_divide"
+          ],
+          "constraints": []
+        },
+        "missing": {
+          "docs": [],
+          "symbols": [],
+          "constraints": []
+        },
+        "retry_actions": []
+      },
+      "evidence_sufficient": true,
+      "retry_actions": []
+    },
+    {
+      "case": "case_001_safe_divide",
+      "mode": "doc_rag",
+      "top_k": 3,
+      "context_count": 0,
+      "context_token_count": 0,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 0,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 0.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [],
+        "constraints": []
+      },
+      "returned": [],
+      "evidence_sufficient": false
+    },
+    {
+      "case": "case_001_safe_divide",
+      "mode": "doc_rag_plus_ast",
+      "top_k": 3,
+      "context_count": 1,
+      "context_token_count": 7,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 1,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 1.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [
+          "safe_divide"
+        ],
+        "constraints": []
+      },
+      "returned": [
+        {
+          "file_path": "math_utils.py",
+          "doc_id": null,
+          "symbol_name": "safe_divide",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.7268
+        }
+      ],
+      "evidence_sufficient": true
+    },
+    {
+      "case": "case_002_normalize_username",
+      "mode": "agentic_rag",
+      "top_k": 3,
+      "context_count": 1,
+      "context_token_count": 4,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 1,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 1.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [
+          "normalize_username"
+        ],
+        "constraints": []
+      },
+      "returned": [
+        {
+          "file_path": "user_utils.py",
+          "doc_id": null,
+          "symbol_name": "normalize_username",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.6333
+        }
+      ],
+      "query_plan": {
+        "task": "# Issue\n\n`user_utils.normalize_username(name)` should:\n\n- trim surrounding whitespace\n- lowercase the username\n- return `\"anonymous\"` when the normalized name is empty\n\nKeep the existing function name.",
+        "doc_queries": [
+          "# Issue `user_utils.normalize_username(name)` should: - trim surrounding whitespace - lowercase the username - return `\"anonymous\"` when the normalized name is empty Keep the existing function name."
+        ],
+        "code_queries": [
+          "# Issue `user_utils.normalize_username(name)` should: - trim surrounding whitespace - lowercase the username - return `\"anonymous\"` when the normalized name is empty Keep the existing function name."
+        ],
+        "issue_queries": [
+          "# Issue `user_utils.normalize_username(name)` should: - trim surrounding whitespace - lowercase the username - return `\"anonymous\"` when the normalized name is empty Keep the existing function name."
+        ],
+        "candidate_symbols": [],
+        "candidate_files": [],
+        "expected_constraints": []
+      },
+      "evidence_gate": {
+        "evidence_sufficient": true,
+        "doc_recall": null,
+        "symbol_recall": 1.0,
+        "constraint_recall": null,
+        "context_token_count": 5,
+        "hits": {
+          "docs": [],
+          "symbols": [
+            "normalize_username"
+          ],
+          "constraints": []
+        },
+        "missing": {
+          "docs": [],
+          "symbols": [],
+          "constraints": []
+        },
+        "retry_actions": []
+      },
+      "evidence_sufficient": true,
+      "retry_actions": []
+    },
+    {
+      "case": "case_002_normalize_username",
+      "mode": "doc_rag",
+      "top_k": 3,
+      "context_count": 0,
+      "context_token_count": 0,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 0,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 0.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [],
+        "constraints": []
+      },
+      "returned": [],
+      "evidence_sufficient": false
+    },
+    {
+      "case": "case_002_normalize_username",
+      "mode": "doc_rag_plus_ast",
+      "top_k": 3,
+      "context_count": 1,
+      "context_token_count": 4,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 1,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 1.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [
+          "normalize_username"
+        ],
+        "constraints": []
+      },
+      "returned": [
+        {
+          "file_path": "user_utils.py",
+          "doc_id": null,
+          "symbol_name": "normalize_username",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.6333
+        }
+      ],
+      "evidence_sufficient": true
+    },
+    {
+      "case": "case_003_display_name_fallback",
+      "mode": "agentic_rag",
+      "top_k": 3,
+      "context_count": 3,
+      "context_token_count": 18,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 1,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 1.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [
+          "prepare_display_name"
+        ],
+        "constraints": []
+      },
+      "returned": [
+        {
+          "file_path": "user_profile.py",
+          "doc_id": null,
+          "symbol_name": "prepare_display_name",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.2268
+        },
+        {
+          "file_path": "display_templates.py",
+          "doc_id": null,
+          "symbol_name": "blank_profile_message",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.1243
+        },
+        {
+          "file_path": "display_templates.py",
+          "doc_id": null,
+          "symbol_name": "profile_summary_template",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.0933
+        }
+      ],
+      "query_plan": {
+        "task": "# Issue\n\nProfile summary should show `\"Guest\"` when a person's nickname is missing or blank.\n\nOtherwise it should use the nickname with surrounding whitespace removed.\n\nThe task description does not know the helper function name.",
+        "doc_queries": [
+          "# Issue Profile summary should show `\"Guest\"` when a person's nickname is missing or blank. Otherwise it should use the nickname with surrounding whitespace removed. The task description does not know the helper function name."
+        ],
+        "code_queries": [
+          "# Issue Profile summary should show `\"Guest\"` when a person's nickname is missing or blank. Otherwise it should use the nickname with surrounding whitespace removed. The task description does not know the helper function name."
+        ],
+        "issue_queries": [
+          "# Issue Profile summary should show `\"Guest\"` when a person's nickname is missing or blank. Otherwise it should use the nickname with surrounding whitespace removed. The task description does not know the helper function name."
+        ],
+        "candidate_symbols": [],
+        "candidate_files": [],
+        "expected_constraints": []
+      },
+      "evidence_gate": {
+        "evidence_sufficient": true,
+        "doc_recall": null,
+        "symbol_recall": 1.0,
+        "constraint_recall": null,
+        "context_token_count": 19,
+        "hits": {
+          "docs": [],
+          "symbols": [
+            "prepare_display_name"
+          ],
+          "constraints": []
+        },
+        "missing": {
+          "docs": [],
+          "symbols": [],
+          "constraints": []
+        },
+        "retry_actions": []
+      },
+      "evidence_sufficient": true,
+      "retry_actions": []
+    },
+    {
+      "case": "case_003_display_name_fallback",
+      "mode": "doc_rag",
+      "top_k": 3,
+      "context_count": 0,
+      "context_token_count": 0,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 0,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 0.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [],
+        "constraints": []
+      },
+      "returned": [],
+      "evidence_sufficient": false
+    },
+    {
+      "case": "case_003_display_name_fallback",
+      "mode": "doc_rag_plus_ast",
+      "top_k": 3,
+      "context_count": 3,
+      "context_token_count": 18,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 1,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 1.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [
+          "prepare_display_name"
+        ],
+        "constraints": []
+      },
+      "returned": [
+        {
+          "file_path": "user_profile.py",
+          "doc_id": null,
+          "symbol_name": "prepare_display_name",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.2268
+        },
+        {
+          "file_path": "display_templates.py",
+          "doc_id": null,
+          "symbol_name": "blank_profile_message",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.1243
+        },
+        {
+          "file_path": "display_templates.py",
+          "doc_id": null,
+          "symbol_name": "profile_summary_template",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.0933
+        }
+      ],
+      "evidence_sufficient": true
+    },
+    {
+      "case": "case_004_empty_title_sentiment",
+      "mode": "agentic_rag",
+      "top_k": 3,
+      "context_count": 5,
+      "context_token_count": 167,
+      "doc_hit": 2,
+      "doc_total": 2,
+      "symbol_hit": 1,
+      "symbol_total": 1,
+      "constraint_hit": 3,
+      "constraint_total": 3,
+      "doc_recall": 1.0,
+      "symbol_recall": 1.0,
+      "constraint_recall": 1.0,
+      "hits": {
+        "docs": [
+          "experiment_title_fallback.md",
+          "history_issue_empty_title.md"
+        ],
+        "symbols": [
+          "build_sentiment_input"
+        ],
+        "constraints": [
+          "Do not drop empty-title samples",
+          "body[:80]",
+          "unknown"
+        ]
+      },
+      "returned": [
+        {
+          "file_path": "history_issue_empty_title.md",
+          "doc_id": "history_issue_empty_title",
+          "symbol_name": null,
+          "source_type": "knowledge_doc",
+          "knowledge_source_type": "issue",
+          "linked_symbols": [
+            "dataset_loader.py::should_keep_item",
+            "dataset_loader.py::normalize_news_item",
+            "sentiment_pipeline.py::build_sentiment_input"
+          ],
+          "score": 0.7026
+        },
+        {
+          "file_path": "experiment_title_fallback.md",
+          "doc_id": "experiment_title_fallback",
+          "symbol_name": null,
+          "source_type": "knowledge_doc",
+          "knowledge_source_type": "experiment",
+          "linked_symbols": [
+            "sentiment_pipeline.py::build_sentiment_input",
+            "dataset_loader.py::normalize_news_item"
+          ],
+          "score": 0.6424
+        },
+        {
+          "file_path": "sentiment_pipeline.py",
+          "doc_id": null,
+          "symbol_name": "build_sentiment_input",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.973
+        },
+        {
+          "file_path": "dataset_loader.py",
+          "doc_id": null,
+          "symbol_name": "normalize_news_item",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.8804
+        },
+        {
+          "file_path": "dataset_loader.py",
+          "doc_id": null,
+          "symbol_name": "should_keep_item",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.8667
+        }
+      ],
+      "query_plan": {
+        "task": "# Issue\n\nNews sentiment inference crashes or drops samples when a news title is empty.\n\nFix the sentiment input builder so empty-title samples are still kept. Use the project history and experiment notes before deciding the fallback behavior.",
+        "doc_queries": [
+          "# Issue News sentiment inference crashes or drops samples when a news title is empty. Fix the sentiment input builder so empty-title samples are still kept. Use the project history and experiment notes before deciding the fallback behavior.",
+          "Experiment Note: title fallback strategy experiment 2025-03-title-fallback body-preview data-quality empty-title experiment fallback news-public-opinion sentiment # Issue News sentiment inference crashes or drops samples when a news title is empty. Fix the sentiment input builder so empty-title samples are still kept. Use the project history and experiment notes before deciding the fallback behavior.",
+          "History Issue: empty title sentiment crash issue active data-quality empty-title issue news-public-opinion sentiment # Issue News sentiment inference crashes or drops samples when a news title is empty. Fix the sentiment input builder so empty-title samples are still kept. Use the project history and experiment notes before deciding the fallback behavior."
+        ],
+        "code_queries": [
+          "# Issue News sentiment inference crashes or drops samples when a news title is empty. Fix the sentiment input builder so empty-title samples are still kept. Use the project history and experiment notes before deciding the fallback behavior. build_sentiment_input normalize_news_item should_keep_item sentiment_pipeline.py dataset_loader.py",
+          "# Issue News sentiment inference crashes or drops samples when a news title is empty. Fix the sentiment input builder so empty-title samples are still kept. Use the project history and experiment notes before deciding the fallback behavior."
+        ],
+        "issue_queries": [
+          "# Issue News sentiment inference crashes or drops samples when a news title is empty. Fix the sentiment input builder so empty-title samples are still kept. Use the project history and experiment notes before deciding the fallback behavior.",
+          "Experiment Note: title fallback strategy 2025-03-title-fallback body-preview data-quality empty-title experiment fallback news-public-opinion sentiment # Issue News sentiment inference crashes or drops samples when a news title is empty. Fix the sentiment input builder so empty-title samples are still kept. Use the project history and experiment notes before deciding the fallback behavior.",
+          "History Issue: empty title sentiment crash active data-quality empty-title issue news-public-opinion sentiment # Issue News sentiment inference crashes or drops samples when a news title is empty. Fix the sentiment input builder so empty-title samples are still kept. Use the project history and experiment notes before deciding the fallback behavior."
+        ],
+        "candidate_symbols": [
+          "build_sentiment_input",
+          "normalize_news_item",
+          "should_keep_item"
+        ],
+        "candidate_files": [
+          "sentiment_pipeline.py",
+          "dataset_loader.py"
+        ],
+        "expected_constraints": [
+          "2. Use `\"unknown\"` for the sentiment model input.",
+          "The best behavior was to use `body[:80]` after trimming whitespace. If both title and body are blank, use `\"unknown\"`.",
+          "Do not drop empty-title samples.",
+          "The fix should happen in the sentiment input builder, not in the dataset loader."
+        ]
+      },
+      "evidence_gate": {
+        "evidence_sufficient": true,
+        "doc_recall": 1.0,
+        "symbol_recall": 1.0,
+        "constraint_recall": 1.0,
+        "context_token_count": 174,
+        "hits": {
+          "docs": [
+            "experiment_title_fallback.md",
+            "history_issue_empty_title.md"
+          ],
+          "symbols": [
+            "build_sentiment_input"
+          ],
+          "constraints": [
+            "Do not drop empty-title samples",
+            "body[:80]",
+            "unknown"
+          ]
+        },
+        "missing": {
+          "docs": [],
+          "symbols": [],
+          "constraints": []
+        },
+        "retry_actions": []
+      },
+      "evidence_sufficient": true,
+      "retry_actions": []
+    },
+    {
+      "case": "case_004_empty_title_sentiment",
+      "mode": "doc_rag",
+      "top_k": 3,
+      "context_count": 2,
+      "context_token_count": 141,
+      "doc_hit": 2,
+      "doc_total": 2,
+      "symbol_hit": 0,
+      "symbol_total": 1,
+      "constraint_hit": 3,
+      "constraint_total": 3,
+      "doc_recall": 1.0,
+      "symbol_recall": 0.0,
+      "constraint_recall": 1.0,
+      "hits": {
+        "docs": [
+          "experiment_title_fallback.md",
+          "history_issue_empty_title.md"
+        ],
+        "symbols": [],
+        "constraints": [
+          "Do not drop empty-title samples",
+          "body[:80]",
+          "unknown"
+        ]
+      },
+      "returned": [
+        {
+          "file_path": "history_issue_empty_title.md",
+          "doc_id": "history_issue_empty_title",
+          "symbol_name": null,
+          "source_type": "knowledge_doc",
+          "knowledge_source_type": "issue",
+          "linked_symbols": [
+            "dataset_loader.py::should_keep_item",
+            "dataset_loader.py::normalize_news_item",
+            "sentiment_pipeline.py::build_sentiment_input"
+          ],
+          "score": 0.638
+        },
+        {
+          "file_path": "experiment_title_fallback.md",
+          "doc_id": "experiment_title_fallback",
+          "symbol_name": null,
+          "source_type": "knowledge_doc",
+          "knowledge_source_type": "experiment",
+          "linked_symbols": [
+            "sentiment_pipeline.py::build_sentiment_input",
+            "dataset_loader.py::normalize_news_item"
+          ],
+          "score": 0.5521
+        }
+      ],
+      "evidence_sufficient": false
+    },
+    {
+      "case": "case_004_empty_title_sentiment",
+      "mode": "doc_rag_plus_ast",
+      "top_k": 3,
+      "context_count": 5,
+      "context_token_count": 167,
+      "doc_hit": 2,
+      "doc_total": 2,
+      "symbol_hit": 1,
+      "symbol_total": 1,
+      "constraint_hit": 3,
+      "constraint_total": 3,
+      "doc_recall": 1.0,
+      "symbol_recall": 1.0,
+      "constraint_recall": 1.0,
+      "hits": {
+        "docs": [
+          "experiment_title_fallback.md",
+          "history_issue_empty_title.md"
+        ],
+        "symbols": [
+          "build_sentiment_input"
+        ],
+        "constraints": [
+          "Do not drop empty-title samples",
+          "body[:80]",
+          "unknown"
+        ]
+      },
+      "returned": [
+        {
+          "file_path": "history_issue_empty_title.md",
+          "doc_id": "history_issue_empty_title",
+          "symbol_name": null,
+          "source_type": "knowledge_doc",
+          "knowledge_source_type": "issue",
+          "linked_symbols": [
+            "dataset_loader.py::should_keep_item",
+            "dataset_loader.py::normalize_news_item",
+            "sentiment_pipeline.py::build_sentiment_input"
+          ],
+          "score": 0.638
+        },
+        {
+          "file_path": "experiment_title_fallback.md",
+          "doc_id": "experiment_title_fallback",
+          "symbol_name": null,
+          "source_type": "knowledge_doc",
+          "knowledge_source_type": "experiment",
+          "linked_symbols": [
+            "sentiment_pipeline.py::build_sentiment_input",
+            "dataset_loader.py::normalize_news_item"
+          ],
+          "score": 0.5521
+        },
+        {
+          "file_path": "sentiment_pipeline.py",
+          "doc_id": null,
+          "symbol_name": "build_sentiment_input",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.1361
+        },
+        {
+          "file_path": "dataset_loader.py",
+          "doc_id": null,
+          "symbol_name": "normalize_news_item",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.0709
+        },
+        {
+          "file_path": "dataset_loader.py",
+          "doc_id": null,
+          "symbol_name": "should_keep_item",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.0
+        }
+      ],
+      "evidence_sufficient": true
+    }
+  ]
+}

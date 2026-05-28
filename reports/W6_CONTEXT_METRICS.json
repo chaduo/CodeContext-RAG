@@ -1,0 +1,822 @@
+{
+  "metric_definitions": {
+    "doc_recall": "expected knowledge docs returned in top-k / expected docs",
+    "symbol_recall": "expected code symbols returned in top-k / expected symbols",
+    "constraint_recall": "expected constraint strings present in returned context / expected constraints",
+    "all_context_requirements_met": "case count where all expected docs, symbols, and constraints are present"
+  },
+  "summary": {
+    "ast_rag": {
+      "cases": 4,
+      "doc_recall_avg": 0.0,
+      "symbol_recall_avg": 1.0,
+      "constraint_recall_avg": 0.3333,
+      "all_context_requirements_met": 3
+    },
+    "doc_rag": {
+      "cases": 4,
+      "doc_recall_avg": 1.0,
+      "symbol_recall_avg": 0.0,
+      "constraint_recall_avg": 1.0,
+      "all_context_requirements_met": 0
+    },
+    "doc_rag_plus_ast": {
+      "cases": 4,
+      "doc_recall_avg": 1.0,
+      "symbol_recall_avg": 1.0,
+      "constraint_recall_avg": 1.0,
+      "all_context_requirements_met": 4
+    },
+    "grep_agent": {
+      "cases": 4,
+      "doc_recall_avg": 0.0,
+      "symbol_recall_avg": 0.0,
+      "constraint_recall_avg": 0.3333,
+      "all_context_requirements_met": 0
+    },
+    "token_rag": {
+      "cases": 4,
+      "doc_recall_avg": 0.0,
+      "symbol_recall_avg": 0.0,
+      "constraint_recall_avg": 0.3333,
+      "all_context_requirements_met": 0
+    }
+  },
+  "results": [
+    {
+      "case": "case_001_safe_divide",
+      "mode": "grep_agent",
+      "top_k": 3,
+      "context_count": 1,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 0,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 0.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [],
+        "constraints": []
+      },
+      "returned": [
+        {
+          "file_path": "math_utils.py",
+          "doc_id": null,
+          "symbol_name": null,
+          "source_type": "code_grep",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 2.0
+        }
+      ]
+    },
+    {
+      "case": "case_001_safe_divide",
+      "mode": "token_rag",
+      "top_k": 3,
+      "context_count": 1,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 0,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 0.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [],
+        "constraints": []
+      },
+      "returned": [
+        {
+          "file_path": "math_utils.py",
+          "doc_id": null,
+          "symbol_name": null,
+          "source_type": "code_token",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.5264
+        }
+      ]
+    },
+    {
+      "case": "case_001_safe_divide",
+      "mode": "ast_rag",
+      "top_k": 3,
+      "context_count": 1,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 1,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 1.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [
+          "safe_divide"
+        ],
+        "constraints": []
+      },
+      "returned": [
+        {
+          "file_path": "math_utils.py",
+          "doc_id": null,
+          "symbol_name": "safe_divide",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.7268
+        }
+      ]
+    },
+    {
+      "case": "case_001_safe_divide",
+      "mode": "doc_rag",
+      "top_k": 3,
+      "context_count": 0,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 0,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 0.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [],
+        "constraints": []
+      },
+      "returned": []
+    },
+    {
+      "case": "case_001_safe_divide",
+      "mode": "doc_rag_plus_ast",
+      "top_k": 3,
+      "context_count": 1,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 1,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 1.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [
+          "safe_divide"
+        ],
+        "constraints": []
+      },
+      "returned": [
+        {
+          "file_path": "math_utils.py",
+          "doc_id": null,
+          "symbol_name": "safe_divide",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.7268
+        }
+      ]
+    },
+    {
+      "case": "case_002_normalize_username",
+      "mode": "grep_agent",
+      "top_k": 3,
+      "context_count": 1,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 0,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 0.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [],
+        "constraints": []
+      },
+      "returned": [
+        {
+          "file_path": "user_utils.py",
+          "doc_id": null,
+          "symbol_name": null,
+          "source_type": "code_grep",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 4.0
+        }
+      ]
+    },
+    {
+      "case": "case_002_normalize_username",
+      "mode": "token_rag",
+      "top_k": 3,
+      "context_count": 1,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 0,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 0.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [],
+        "constraints": []
+      },
+      "returned": [
+        {
+          "file_path": "user_utils.py",
+          "doc_id": null,
+          "symbol_name": null,
+          "source_type": "code_token",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.504
+        }
+      ]
+    },
+    {
+      "case": "case_002_normalize_username",
+      "mode": "ast_rag",
+      "top_k": 3,
+      "context_count": 1,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 1,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 1.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [
+          "normalize_username"
+        ],
+        "constraints": []
+      },
+      "returned": [
+        {
+          "file_path": "user_utils.py",
+          "doc_id": null,
+          "symbol_name": "normalize_username",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.6333
+        }
+      ]
+    },
+    {
+      "case": "case_002_normalize_username",
+      "mode": "doc_rag",
+      "top_k": 3,
+      "context_count": 0,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 0,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 0.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [],
+        "constraints": []
+      },
+      "returned": []
+    },
+    {
+      "case": "case_002_normalize_username",
+      "mode": "doc_rag_plus_ast",
+      "top_k": 3,
+      "context_count": 1,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 1,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 1.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [
+          "normalize_username"
+        ],
+        "constraints": []
+      },
+      "returned": [
+        {
+          "file_path": "user_utils.py",
+          "doc_id": null,
+          "symbol_name": "normalize_username",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.6333
+        }
+      ]
+    },
+    {
+      "case": "case_003_display_name_fallback",
+      "mode": "grep_agent",
+      "top_k": 3,
+      "context_count": 2,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 0,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 0.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [],
+        "constraints": []
+      },
+      "returned": [
+        {
+          "file_path": "display_templates.py",
+          "doc_id": null,
+          "symbol_name": null,
+          "source_type": "code_grep",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 5.0
+        },
+        {
+          "file_path": "user_profile.py",
+          "doc_id": null,
+          "symbol_name": null,
+          "source_type": "code_grep",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 5.0
+        }
+      ]
+    },
+    {
+      "case": "case_003_display_name_fallback",
+      "mode": "token_rag",
+      "top_k": 3,
+      "context_count": 2,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 0,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 0.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [],
+        "constraints": []
+      },
+      "returned": [
+        {
+          "file_path": "user_profile.py",
+          "doc_id": null,
+          "symbol_name": null,
+          "source_type": "code_token",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.2892
+        },
+        {
+          "file_path": "display_templates.py",
+          "doc_id": null,
+          "symbol_name": null,
+          "source_type": "code_token",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.2236
+        }
+      ]
+    },
+    {
+      "case": "case_003_display_name_fallback",
+      "mode": "ast_rag",
+      "top_k": 3,
+      "context_count": 3,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 1,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 1.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [
+          "prepare_display_name"
+        ],
+        "constraints": []
+      },
+      "returned": [
+        {
+          "file_path": "user_profile.py",
+          "doc_id": null,
+          "symbol_name": "prepare_display_name",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.2268
+        },
+        {
+          "file_path": "display_templates.py",
+          "doc_id": null,
+          "symbol_name": "blank_profile_message",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.1243
+        },
+        {
+          "file_path": "display_templates.py",
+          "doc_id": null,
+          "symbol_name": "profile_summary_template",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.0933
+        }
+      ]
+    },
+    {
+      "case": "case_003_display_name_fallback",
+      "mode": "doc_rag",
+      "top_k": 3,
+      "context_count": 0,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 0,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 0.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [],
+        "constraints": []
+      },
+      "returned": []
+    },
+    {
+      "case": "case_003_display_name_fallback",
+      "mode": "doc_rag_plus_ast",
+      "top_k": 3,
+      "context_count": 3,
+      "doc_hit": 0,
+      "doc_total": 0,
+      "symbol_hit": 1,
+      "symbol_total": 1,
+      "constraint_hit": 0,
+      "constraint_total": 0,
+      "doc_recall": null,
+      "symbol_recall": 1.0,
+      "constraint_recall": null,
+      "hits": {
+        "docs": [],
+        "symbols": [
+          "prepare_display_name"
+        ],
+        "constraints": []
+      },
+      "returned": [
+        {
+          "file_path": "user_profile.py",
+          "doc_id": null,
+          "symbol_name": "prepare_display_name",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.2268
+        },
+        {
+          "file_path": "display_templates.py",
+          "doc_id": null,
+          "symbol_name": "blank_profile_message",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.1243
+        },
+        {
+          "file_path": "display_templates.py",
+          "doc_id": null,
+          "symbol_name": "profile_summary_template",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.0933
+        }
+      ]
+    },
+    {
+      "case": "case_004_empty_title_sentiment",
+      "mode": "grep_agent",
+      "top_k": 3,
+      "context_count": 2,
+      "doc_hit": 0,
+      "doc_total": 2,
+      "symbol_hit": 0,
+      "symbol_total": 1,
+      "constraint_hit": 1,
+      "constraint_total": 3,
+      "doc_recall": 0.0,
+      "symbol_recall": 0.0,
+      "constraint_recall": 0.3333333333333333,
+      "hits": {
+        "docs": [],
+        "symbols": [],
+        "constraints": [
+          "unknown"
+        ]
+      },
+      "returned": [
+        {
+          "file_path": "sentiment_pipeline.py",
+          "doc_id": null,
+          "symbol_name": null,
+          "source_type": "code_grep",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 3.0
+        },
+        {
+          "file_path": "dataset_loader.py",
+          "doc_id": null,
+          "symbol_name": null,
+          "source_type": "code_grep",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 2.0
+        }
+      ]
+    },
+    {
+      "case": "case_004_empty_title_sentiment",
+      "mode": "token_rag",
+      "top_k": 3,
+      "context_count": 2,
+      "doc_hit": 0,
+      "doc_total": 2,
+      "symbol_hit": 0,
+      "symbol_total": 1,
+      "constraint_hit": 1,
+      "constraint_total": 3,
+      "doc_recall": 0.0,
+      "symbol_recall": 0.0,
+      "constraint_recall": 0.3333333333333333,
+      "hits": {
+        "docs": [],
+        "symbols": [],
+        "constraints": [
+          "unknown"
+        ]
+      },
+      "returned": [
+        {
+          "file_path": "sentiment_pipeline.py",
+          "doc_id": null,
+          "symbol_name": null,
+          "source_type": "code_token",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.1925
+        },
+        {
+          "file_path": "dataset_loader.py",
+          "doc_id": null,
+          "symbol_name": null,
+          "source_type": "code_token",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.0675
+        }
+      ]
+    },
+    {
+      "case": "case_004_empty_title_sentiment",
+      "mode": "ast_rag",
+      "top_k": 3,
+      "context_count": 3,
+      "doc_hit": 0,
+      "doc_total": 2,
+      "symbol_hit": 1,
+      "symbol_total": 1,
+      "constraint_hit": 1,
+      "constraint_total": 3,
+      "doc_recall": 0.0,
+      "symbol_recall": 1.0,
+      "constraint_recall": 0.3333333333333333,
+      "hits": {
+        "docs": [],
+        "symbols": [
+          "build_sentiment_input"
+        ],
+        "constraints": [
+          "unknown"
+        ]
+      },
+      "returned": [
+        {
+          "file_path": "sentiment_pipeline.py",
+          "doc_id": null,
+          "symbol_name": "build_sentiment_input",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.1361
+        },
+        {
+          "file_path": "dataset_loader.py",
+          "doc_id": null,
+          "symbol_name": "normalize_news_item",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.0709
+        },
+        {
+          "file_path": "dataset_loader.py",
+          "doc_id": null,
+          "symbol_name": "should_keep_item",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.0
+        }
+      ]
+    },
+    {
+      "case": "case_004_empty_title_sentiment",
+      "mode": "doc_rag",
+      "top_k": 3,
+      "context_count": 2,
+      "doc_hit": 2,
+      "doc_total": 2,
+      "symbol_hit": 0,
+      "symbol_total": 1,
+      "constraint_hit": 3,
+      "constraint_total": 3,
+      "doc_recall": 1.0,
+      "symbol_recall": 0.0,
+      "constraint_recall": 1.0,
+      "hits": {
+        "docs": [
+          "experiment_title_fallback.md",
+          "history_issue_empty_title.md"
+        ],
+        "symbols": [],
+        "constraints": [
+          "Do not drop empty-title samples",
+          "body[:80]",
+          "unknown"
+        ]
+      },
+      "returned": [
+        {
+          "file_path": "history_issue_empty_title.md",
+          "doc_id": "history_issue_empty_title",
+          "symbol_name": null,
+          "source_type": "knowledge_doc",
+          "knowledge_source_type": "issue",
+          "linked_symbols": [
+            "dataset_loader.py::should_keep_item",
+            "dataset_loader.py::normalize_news_item",
+            "sentiment_pipeline.py::build_sentiment_input"
+          ],
+          "score": 0.638
+        },
+        {
+          "file_path": "experiment_title_fallback.md",
+          "doc_id": "experiment_title_fallback",
+          "symbol_name": null,
+          "source_type": "knowledge_doc",
+          "knowledge_source_type": "experiment",
+          "linked_symbols": [
+            "sentiment_pipeline.py::build_sentiment_input",
+            "dataset_loader.py::normalize_news_item"
+          ],
+          "score": 0.5521
+        }
+      ]
+    },
+    {
+      "case": "case_004_empty_title_sentiment",
+      "mode": "doc_rag_plus_ast",
+      "top_k": 3,
+      "context_count": 5,
+      "doc_hit": 2,
+      "doc_total": 2,
+      "symbol_hit": 1,
+      "symbol_total": 1,
+      "constraint_hit": 3,
+      "constraint_total": 3,
+      "doc_recall": 1.0,
+      "symbol_recall": 1.0,
+      "constraint_recall": 1.0,
+      "hits": {
+        "docs": [
+          "experiment_title_fallback.md",
+          "history_issue_empty_title.md"
+        ],
+        "symbols": [
+          "build_sentiment_input"
+        ],
+        "constraints": [
+          "Do not drop empty-title samples",
+          "body[:80]",
+          "unknown"
+        ]
+      },
+      "returned": [
+        {
+          "file_path": "history_issue_empty_title.md",
+          "doc_id": "history_issue_empty_title",
+          "symbol_name": null,
+          "source_type": "knowledge_doc",
+          "knowledge_source_type": "issue",
+          "linked_symbols": [
+            "dataset_loader.py::should_keep_item",
+            "dataset_loader.py::normalize_news_item",
+            "sentiment_pipeline.py::build_sentiment_input"
+          ],
+          "score": 0.638
+        },
+        {
+          "file_path": "experiment_title_fallback.md",
+          "doc_id": "experiment_title_fallback",
+          "symbol_name": null,
+          "source_type": "knowledge_doc",
+          "knowledge_source_type": "experiment",
+          "linked_symbols": [
+            "sentiment_pipeline.py::build_sentiment_input",
+            "dataset_loader.py::normalize_news_item"
+          ],
+          "score": 0.5521
+        },
+        {
+          "file_path": "sentiment_pipeline.py",
+          "doc_id": null,
+          "symbol_name": "build_sentiment_input",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.1361
+        },
+        {
+          "file_path": "dataset_loader.py",
+          "doc_id": null,
+          "symbol_name": "normalize_news_item",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.0709
+        },
+        {
+          "file_path": "dataset_loader.py",
+          "doc_id": null,
+          "symbol_name": "should_keep_item",
+          "source_type": "code_symbol",
+          "knowledge_source_type": null,
+          "linked_symbols": [],
+          "score": 0.0
+        }
+      ]
+    }
+  ]
+}

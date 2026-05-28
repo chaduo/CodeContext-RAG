@@ -1,0 +1,12 @@
+{"query":"empty title sentiment fallback body[:80] unknown","target_asset_type":"experiment","target_keywords":["body[:80]","unknown"],"target_symbol":"build_sentiment_input"}
+{"query":"Do not drop empty-title samples sentiment input builder","target_asset_type":"issue","target_keywords":["Do not drop empty-title samples"],"target_symbol":"build_sentiment_input"}
+{"query":"case_004 empty title failed because body preview was missing","target_asset_type":"harness_report","target_keywords":["case_004"]}
+{"query":"fix should happen in sentiment input builder not dataset loader","target_asset_type":"issue","target_keywords":["dataset loader","sentiment input builder"],"target_symbol":"build_sentiment_input","target_file":"sentiment_pipeline.py"}
+{"query":"use article body preview after trimming whitespace for empty news title","target_asset_type":"experiment","target_keywords":["body[:80]","trimming whitespace"],"target_symbol":"build_sentiment_input"}
+{"query":"avoid sending an empty string to the sentiment model","target_asset_type":"experiment","target_keywords":["empty string","sentiment model"],"target_symbol":"build_sentiment_input"}
+{"query":"build_sentiment_input function in sentiment_pipeline.py","target_asset_type":"code_symbol","target_symbol":"build_sentiment_input","target_file":"sentiment_pipeline.py"}
+{"query":"normalize_news_item default source unknown title body","target_asset_type":"code_symbol","target_symbol":"normalize_news_item","target_file":"dataset_loader.py","target_keywords":["source"]}
+{"query":"should_keep_item checks source before keeping news item","target_asset_type":"code_symbol","target_symbol":"should_keep_item","target_file":"dataset_loader.py","target_keywords":["source"]}
+{"query":"empty title quick fix dropped samples reduced recall local incident monitoring","target_asset_type":"issue","target_keywords":["reduced recall","local incident monitoring"],"target_symbol":"build_sentiment_input"}
+{"query":"keep one sentiment input per news item empty title","target_asset_type":"issue","target_keywords":["Keep one sentiment input per news item"],"target_symbol":"build_sentiment_input"}
+{"query":"CodeGraph trace build_sentiment_input impact sentiment_pipeline.py","target_asset_type":"codegraph_trace","target_symbol":"build_sentiment_input","target_file":"sentiment_pipeline.py"}

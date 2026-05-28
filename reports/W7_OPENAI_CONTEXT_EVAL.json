@@ -1,0 +1,16 @@
+﻿{
+  "case": "case_004_empty_title_sentiment",
+  "mode": "doc_rag_plus_ast",
+  "model": "qwen2.5-coder:7b",
+  "api_base": "http://127.0.0.1:11434/v1",
+  "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\openai-context-case-ilep0q31",
+  "model_ok": true,
+  "latency_ms": 1569.73,
+  "parse_ok": true,
+  "target_file": "sentiment_pipeline.py",
+  "guard_ok": true,
+  "guard_reason": "edit accepted",
+  "tests_ok": true,
+  "test_output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+  "raw_output": "```json\n{\n  \"target_file\": \"sentiment_pipeline.py\",\n  \"new_content\": \"def build_sentiment_input(news_item):\\n    title = news_item.get(\\\"title\\\", \\\"\\\")\\n    if not title.strip():\\n        return news_item.get(\\\"body\\\", \\\"\\\")[:80].strip() or \\\"unknown\\\"\\n    return title.strip()\"\n}\n```"
+}

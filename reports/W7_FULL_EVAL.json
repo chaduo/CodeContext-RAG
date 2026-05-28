@@ -1,0 +1,104 @@
+﻿{
+  "ok": true,
+  "steps": [
+    {
+      "name": "deterministic_suite",
+      "command": [
+        "D:\\develop\\Anaconda3\\envs\\fastapi-rag\\python.exe",
+        "agent-lab/run_suite.py",
+        "--output",
+        "reports/W5_SUITE_RESULT.json"
+      ],
+      "returncode": 0,
+      "ok": true,
+      "stdout_tail": "_title_fallback.md\",\n          \"symbol_name\": null,\n          \"source_type\": \"knowledge_doc\",\n          \"score\": 0.5521\n        }\n      ],\n      \"patch_generated\": false,\n      \"guard_ok\": true,\n      \"guard_reason\": \"no patch generated\",\n      \"tests_ok\": false,\n      \"test_output\": \"--------------\\nTraceback (most recent call last):\\n  File \\\"C:\\\\Users\\\\82157\\\\AppData\\\\Local\\\\Temp\\\\codecontext-case-8ik1wf0c\\\\repo\\\\tests\\\\test_sentiment_pipeline.py\\\", line 14, in test_empty_title_falls_back_to_body_preview\\n    self.assertEqual(build_sentiment_input(item), \\\"A\\\" * 80)\\nAssertionError: '' != 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA[35 chars]AAAA'\\n+ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\\n\\n======================================================================\\nFAIL: test_missing_title_keeps_sample_with_body_preview (test_sentiment_pipeline.BuildSentimentInputTest.test_missing_title_keeps_sample_with_body_preview)\\n----------------------------------------------------------------------\\nTraceback (most recent call last):\\n  File \\\"C:\\\\Users\\\\82157\\\\AppData\\\\Local\\\\Temp\\\\codecontext-case-8ik1wf0c\\\\repo\\\\tests\\\\test_sentiment_pipeline.py\\\", line 18, in test_missing_title_keeps_sample_with_body_preview\\n    self.assertEqual(build_sentiment_input(item), \\\"Local incident report\\\")\\nAssertionError: '' != 'Local incident report'\\n+ Local incident report\\n\\n----------------------------------------------------------------------\\nRan 4 tests in 0.001s\\n\\nFAILED (failures=3)\",\n      \"work_dir\": \"C:\\\\Users\\\\82157\\\\AppData\\\\Local\\\\Temp\\\\codecontext-case-8ik1wf0c\"\n    },\n    {\n      \"case\": \"case_004_empty_title_sentiment\",\n      \"mode\": \"doc_rag_plus_ast\",\n      \"context_count\": 5,\n      \"context\": [\n        {\n          \"file_path\": \"history_issue_empty_title.md\",\n          \"symbol_name\": null,\n          \"source_type\": \"knowledge_doc\",\n          \"score\": 0.638\n        },\n        {\n          \"file_path\": \"experiment_title_fallback.md\",\n          \"symbol_name\": null,\n          \"source_type\": \"knowledge_doc\",\n          \"score\": 0.5521\n        },\n        {\n          \"file_path\": \"sentiment_pipeline.py\",\n          \"symbol_name\": \"build_sentiment_input\",\n          \"source_type\": \"code_symbol\",\n          \"score\": 0.1361\n        },\n        {\n          \"file_path\": \"dataset_loader.py\",\n          \"symbol_name\": \"normalize_news_item\",\n          \"source_type\": \"code_symbol\",\n          \"score\": 0.0709\n        },\n        {\n          \"file_path\": \"dataset_loader.py\",\n          \"symbol_name\": \"should_keep_item\",\n          \"source_type\": \"code_symbol\",\n          \"score\": 0.0\n        }\n      ],\n      \"patch_generated\": true,\n      \"guard_ok\": true,\n      \"guard_reason\": \"patch applied\",\n      \"tests_ok\": true,\n      \"test_output\": \"....\\n----------------------------------------------------------------------\\nRan 4 tests in 0.000s\\n\\nOK\",\n      \"work_dir\": \"C:\\\\Users\\\\82157\\\\AppData\\\\Local\\\\Temp\\\\codecontext-case-txuyg6fs\"\n    }\n  ]\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "context_metrics",
+      "command": [
+        "D:\\develop\\Anaconda3\\envs\\fastapi-rag\\python.exe",
+        "agent-lab/eval_context_pack.py",
+        "--output",
+        "reports/W6_CONTEXT_METRICS.json"
+      ],
+      "returncode": 0,
+      "ok": true,
+      "stdout_tail": "        {\n          \"file_path\": \"dataset_loader.py\",\n          \"symbol_name\": \"normalize_news_item\",\n          \"source_type\": \"code_symbol\",\n          \"score\": 0.0709\n        },\n        {\n          \"file_path\": \"dataset_loader.py\",\n          \"symbol_name\": \"should_keep_item\",\n          \"source_type\": \"code_symbol\",\n          \"score\": 0.0\n        }\n      ]\n    },\n    {\n      \"case\": \"case_004_empty_title_sentiment\",\n      \"mode\": \"doc_rag\",\n      \"top_k\": 3,\n      \"context_count\": 2,\n      \"doc_hit\": 2,\n      \"doc_total\": 2,\n      \"symbol_hit\": 0,\n      \"symbol_total\": 1,\n      \"constraint_hit\": 3,\n      \"constraint_total\": 3,\n      \"doc_recall\": 1.0,\n      \"symbol_recall\": 0.0,\n      \"constraint_recall\": 1.0,\n      \"hits\": {\n        \"docs\": [\n          \"experiment_title_fallback.md\",\n          \"history_issue_empty_title.md\"\n        ],\n        \"symbols\": [],\n        \"constraints\": [\n          \"Do not drop empty-title samples\",\n          \"body[:80]\",\n          \"unknown\"\n        ]\n      },\n      \"returned\": [\n        {\n          \"file_path\": \"history_issue_empty_title.md\",\n          \"symbol_name\": null,\n          \"source_type\": \"knowledge_doc\",\n          \"score\": 0.638\n        },\n        {\n          \"file_path\": \"experiment_title_fallback.md\",\n          \"symbol_name\": null,\n          \"source_type\": \"knowledge_doc\",\n          \"score\": 0.5521\n        }\n      ]\n    },\n    {\n      \"case\": \"case_004_empty_title_sentiment\",\n      \"mode\": \"doc_rag_plus_ast\",\n      \"top_k\": 3,\n      \"context_count\": 5,\n      \"doc_hit\": 2,\n      \"doc_total\": 2,\n      \"symbol_hit\": 1,\n      \"symbol_total\": 1,\n      \"constraint_hit\": 3,\n      \"constraint_total\": 3,\n      \"doc_recall\": 1.0,\n      \"symbol_recall\": 1.0,\n      \"constraint_recall\": 1.0,\n      \"hits\": {\n        \"docs\": [\n          \"experiment_title_fallback.md\",\n          \"history_issue_empty_title.md\"\n        ],\n        \"symbols\": [\n          \"build_sentiment_input\"\n        ],\n        \"constraints\": [\n          \"Do not drop empty-title samples\",\n          \"body[:80]\",\n          \"unknown\"\n        ]\n      },\n      \"returned\": [\n        {\n          \"file_path\": \"history_issue_empty_title.md\",\n          \"symbol_name\": null,\n          \"source_type\": \"knowledge_doc\",\n          \"score\": 0.638\n        },\n        {\n          \"file_path\": \"experiment_title_fallback.md\",\n          \"symbol_name\": null,\n          \"source_type\": \"knowledge_doc\",\n          \"score\": 0.5521\n        },\n        {\n          \"file_path\": \"sentiment_pipeline.py\",\n          \"symbol_name\": \"build_sentiment_input\",\n          \"source_type\": \"code_symbol\",\n          \"score\": 0.1361\n        },\n        {\n          \"file_path\": \"dataset_loader.py\",\n          \"symbol_name\": \"normalize_news_item\",\n          \"source_type\": \"code_symbol\",\n          \"score\": 0.0709\n        },\n        {\n          \"file_path\": \"dataset_loader.py\",\n          \"symbol_name\": \"should_keep_item\",\n          \"source_type\": \"code_symbol\",\n          \"score\": 0.0\n        }\n      ]\n    }\n  ]\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "openai_compatible_direct",
+      "command": [
+        "D:\\develop\\Anaconda3\\envs\\fastapi-rag\\python.exe",
+        "agent-lab/run_openai_context_eval.py",
+        "--case",
+        "eval-harness/cases/case_004_empty_title_sentiment",
+        "--mode",
+        "doc_rag_plus_ast",
+        "--api-base",
+        "http://127.0.0.1:11434/v1",
+        "--api-key",
+        "ollama",
+        "--model",
+        "qwen2.5-coder:7b",
+        "--timeout",
+        "60",
+        "--output",
+        "reports/W7_OPENAI_CONTEXT_EVAL.json"
+      ],
+      "returncode": 0,
+      "ok": true,
+      "stdout_tail": "{\n  \"case\": \"case_004_empty_title_sentiment\",\n  \"mode\": \"doc_rag_plus_ast\",\n  \"model\": \"qwen2.5-coder:7b\",\n  \"api_base\": \"http://127.0.0.1:11434/v1\",\n  \"work_dir\": \"C:\\\\Users\\\\82157\\\\AppData\\\\Local\\\\Temp\\\\openai-context-case-ilep0q31\",\n  \"model_ok\": true,\n  \"latency_ms\": 1569.73,\n  \"parse_ok\": true,\n  \"target_file\": \"sentiment_pipeline.py\",\n  \"guard_ok\": true,\n  \"guard_reason\": \"edit accepted\",\n  \"tests_ok\": true,\n  \"test_output\": \"....\\n----------------------------------------------------------------------\\nRan 4 tests in 0.000s\\n\\nOK\",\n  \"raw_output\": \"```json\\n{\\n  \\\"target_file\\\": \\\"sentiment_pipeline.py\\\",\\n  \\\"new_content\\\": \\\"def build_sentiment_input(news_item):\\\\n    title = news_item.get(\\\\\\\"title\\\\\\\", \\\\\\\"\\\\\\\")\\\\n    if not title.strip():\\\\n        return news_item.get(\\\\\\\"body\\\\\\\", \\\\\\\"\\\\\\\")[:80].strip() or \\\\\\\"unknown\\\\\\\"\\\\n    return title.strip()\\\"\\n}\\n```\"\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "ollama_native_direct",
+      "command": [
+        "D:\\develop\\Anaconda3\\envs\\fastapi-rag\\python.exe",
+        "agent-lab/run_ollama_context_eval.py",
+        "--case",
+        "eval-harness/cases/case_004_empty_title_sentiment",
+        "--mode",
+        "doc_rag_plus_ast",
+        "--base-url",
+        "http://127.0.0.1:11434",
+        "--model",
+        "qwen2.5-coder:7b",
+        "--timeout",
+        "60",
+        "--output",
+        "reports/W7_OLLAMA_CONTEXT_EVAL.json"
+      ],
+      "returncode": 0,
+      "ok": true,
+      "stdout_tail": "{\n  \"case\": \"case_004_empty_title_sentiment\",\n  \"mode\": \"doc_rag_plus_ast\",\n  \"model\": \"qwen2.5-coder:7b\",\n  \"base_url\": \"http://127.0.0.1:11434\",\n  \"work_dir\": \"C:\\\\Users\\\\82157\\\\AppData\\\\Local\\\\Temp\\\\ollama-context-case-hy2a9hkj\",\n  \"model_ok\": true,\n  \"latency_ms\": 1560.64,\n  \"parse_ok\": true,\n  \"target_file\": \"sentiment_pipeline.py\",\n  \"guard_ok\": true,\n  \"guard_reason\": \"edit accepted\",\n  \"tests_ok\": true,\n  \"test_output\": \"....\\n----------------------------------------------------------------------\\nRan 4 tests in 0.000s\\n\\nOK\",\n  \"raw_output\": \"```json\\n{\\n  \\\"target_file\\\": \\\"sentiment_pipeline.py\\\",\\n  \\\"new_content\\\": \\\"def build_sentiment_input(news_item):\\\\n    title = news_item.get(\\\\\\\"title\\\\\\\", \\\\\\\"\\\\\\\")\\\\n    if not title.strip():\\\\n        return news_item.get(\\\\\\\"body\\\\\\\", \\\\\\\"\\\\\\\")[:80].strip() or \\\\\\\"unknown\\\\\\\"\\\\n    return title.strip()\\\"\\n}\\n```\"\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "mini_claude_context_eval",
+      "command": [
+        "D:/develop/Anaconda3/envs/fastapi-rag/python.exe",
+        "agent-lab/run_mini_claude_context_eval.py",
+        "--case",
+        "eval-harness/cases/case_004_empty_title_sentiment",
+        "--mode",
+        "doc_rag_plus_ast",
+        "--api-base",
+        "http://127.0.0.1:11434/v1",
+        "--api-key",
+        "ollama",
+        "--model",
+        "qwen2.5-coder:7b",
+        "--timeout",
+        "180",
+        "--output",
+        "reports/W7_MINI_CLAUDE_CONTEXT_EVAL.json"
+      ],
+      "returncode": 0,
+      "ok": true,
+      "stdout_tail": "$0.0402)\\n\\n  ──────────────────────────────────────────────────\\n\",\n  \"stderr_tail\": \"\",\n  \"agent_test_output\": \"raceback (most recent call last):\\n  File \\\"C:\\\\Users\\\\82157\\\\AppData\\\\Local\\\\Temp\\\\mini-claude-context-case-xrrdwxgp\\\\repo\\\\tests\\\\test_sentiment_pipeline.py\\\", line 14, in test_empty_title_falls_back_to_body_preview\\n    self.assertEqual(build_sentiment_input(item), \\\"A\\\" * 80)\\nAssertionError: '' != 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA[35 chars]AAAA'\\n+ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\\n\\n======================================================================\\nFAIL: test_missing_title_keeps_sample_with_body_preview (test_sentiment_pipeline.BuildSentimentInputTest.test_missing_title_keeps_sample_with_body_preview)\\n----------------------------------------------------------------------\\nTraceback (most recent call last):\\n  File \\\"C:\\\\Users\\\\82157\\\\AppData\\\\Local\\\\Temp\\\\mini-claude-context-case-xrrdwxgp\\\\repo\\\\tests\\\\test_sentiment_pipeline.py\\\", line 18, in test_missing_title_keeps_sample_with_body_preview\\n    self.assertEqual(build_sentiment_input(item), \\\"Local incident report\\\")\\nAssertionError: '' != 'Local incident report'\\n+ Local incident report\\n\\n----------------------------------------------------------------------\\nRan 4 tests in 0.001s\\n\\nFAILED (failures=3)\",\n  \"repair_test_output\": \"raceback (most recent call last):\\n  File \\\"C:\\\\Users\\\\82157\\\\AppData\\\\Local\\\\Temp\\\\mini-claude-context-case-xrrdwxgp\\\\repo\\\\tests\\\\test_sentiment_pipeline.py\\\", line 14, in test_empty_title_falls_back_to_body_preview\\n    self.assertEqual(build_sentiment_input(item), \\\"A\\\" * 80)\\nAssertionError: '' != 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA[35 chars]AAAA'\\n+ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\\n\\n======================================================================\\nFAIL: test_missing_title_keeps_sample_with_body_preview (test_sentiment_pipeline.BuildSentimentInputTest.test_missing_title_keeps_sample_with_body_preview)\\n----------------------------------------------------------------------\\nTraceback (most recent call last):\\n  File \\\"C:\\\\Users\\\\82157\\\\AppData\\\\Local\\\\Temp\\\\mini-claude-context-case-xrrdwxgp\\\\repo\\\\tests\\\\test_sentiment_pipeline.py\\\", line 18, in test_missing_title_keeps_sample_with_body_preview\\n    self.assertEqual(build_sentiment_input(item), \\\"Local incident report\\\")\\nAssertionError: '' != 'Local incident report'\\n+ Local incident report\\n\\n----------------------------------------------------------------------\\nRan 4 tests in 0.001s\\n\\nFAILED (failures=3)\",\n  \"fallback_test_output\": \"....\\n----------------------------------------------------------------------\\nRan 4 tests in 0.000s\\n\\nOK\",\n  \"test_output\": \"....\\n----------------------------------------------------------------------\\nRan 4 tests in 0.000s\\n\\nOK\",\n  \"tool_call_count\": 2,\n  \"tools_called\": [\n    \"read_file\",\n    \"read_file\"\n  ],\n  \"tokens_used\": 8283\n}\n",
+      "stderr_tail": ""
+    }
+  ]
+}

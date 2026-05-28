@@ -1,0 +1,1427 @@
+{
+  "eval_path": "D:\\Desktop\\研1\\实习准备\\agent开发\\项目\\agentic-rag\\context-pipeline\\tests\\eval_cases.jsonl",
+  "top_k": 5,
+  "cases": 12,
+  "modes": {
+    "no_rag": {
+      "doc_hit@5": 0.0,
+      "symbol_hit@5": 0.0,
+      "file_hit@5": 0.0,
+      "keyword_hit@5": 0.16666666666666666,
+      "mrr": 0.0,
+      "avg_latency_ms": 0.0,
+      "results": [
+        {
+          "query": "empty title sentiment fallback body[:80] unknown",
+          "doc_hit@k": false,
+          "symbol_hit@k": false,
+          "file_hit@k": null,
+          "keyword_hit@k": false,
+          "mrr": 0,
+          "latency_ms": 0.0,
+          "top_results": []
+        },
+        {
+          "query": "Do not drop empty-title samples sentiment input builder",
+          "doc_hit@k": false,
+          "symbol_hit@k": false,
+          "file_hit@k": null,
+          "keyword_hit@k": false,
+          "mrr": 0,
+          "latency_ms": 0.0,
+          "top_results": []
+        },
+        {
+          "query": "case_004 empty title failed because body preview was missing",
+          "doc_hit@k": false,
+          "symbol_hit@k": null,
+          "file_hit@k": null,
+          "keyword_hit@k": false,
+          "mrr": 0,
+          "latency_ms": 0.0,
+          "top_results": []
+        },
+        {
+          "query": "fix should happen in sentiment input builder not dataset loader",
+          "doc_hit@k": false,
+          "symbol_hit@k": false,
+          "file_hit@k": false,
+          "keyword_hit@k": false,
+          "mrr": 0,
+          "latency_ms": 0.0,
+          "top_results": []
+        },
+        {
+          "query": "use article body preview after trimming whitespace for empty news title",
+          "doc_hit@k": false,
+          "symbol_hit@k": false,
+          "file_hit@k": null,
+          "keyword_hit@k": false,
+          "mrr": 0,
+          "latency_ms": 0.0,
+          "top_results": []
+        },
+        {
+          "query": "avoid sending an empty string to the sentiment model",
+          "doc_hit@k": false,
+          "symbol_hit@k": false,
+          "file_hit@k": null,
+          "keyword_hit@k": false,
+          "mrr": 0,
+          "latency_ms": 0.0,
+          "top_results": []
+        },
+        {
+          "query": "build_sentiment_input function in sentiment_pipeline.py",
+          "doc_hit@k": false,
+          "symbol_hit@k": false,
+          "file_hit@k": false,
+          "keyword_hit@k": true,
+          "mrr": 0,
+          "latency_ms": 0.0,
+          "top_results": []
+        },
+        {
+          "query": "normalize_news_item default source unknown title body",
+          "doc_hit@k": false,
+          "symbol_hit@k": false,
+          "file_hit@k": false,
+          "keyword_hit@k": false,
+          "mrr": 0,
+          "latency_ms": 0.0,
+          "top_results": []
+        },
+        {
+          "query": "should_keep_item checks source before keeping news item",
+          "doc_hit@k": false,
+          "symbol_hit@k": false,
+          "file_hit@k": false,
+          "keyword_hit@k": false,
+          "mrr": 0,
+          "latency_ms": 0.0,
+          "top_results": []
+        },
+        {
+          "query": "empty title quick fix dropped samples reduced recall local incident monitoring",
+          "doc_hit@k": false,
+          "symbol_hit@k": false,
+          "file_hit@k": null,
+          "keyword_hit@k": false,
+          "mrr": 0,
+          "latency_ms": 0.0,
+          "top_results": []
+        },
+        {
+          "query": "keep one sentiment input per news item empty title",
+          "doc_hit@k": false,
+          "symbol_hit@k": false,
+          "file_hit@k": null,
+          "keyword_hit@k": false,
+          "mrr": 0,
+          "latency_ms": 0.0,
+          "top_results": []
+        },
+        {
+          "query": "CodeGraph trace build_sentiment_input impact sentiment_pipeline.py",
+          "doc_hit@k": false,
+          "symbol_hit@k": false,
+          "file_hit@k": false,
+          "keyword_hit@k": true,
+          "mrr": 0,
+          "latency_ms": 0.0,
+          "top_results": []
+        }
+      ]
+    },
+    "grep": {
+      "doc_hit@5": 0.9166666666666666,
+      "symbol_hit@5": 1.0,
+      "file_hit@5": 1.0,
+      "keyword_hit@5": 0.9166666666666666,
+      "mrr": 0.6417,
+      "avg_latency_ms": 10.4,
+      "results": [
+        {
+          "query": "empty title sentiment fallback body[:80] unknown",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": null,
+          "keyword_hit@k": true,
+          "mrr": 0.3333333333333333,
+          "latency_ms": 11.56,
+          "top_results": [
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 0.5333,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "codegraph_sentiment_pipeline.py_0bbdb595169c",
+              "title": "CodeGraph trace: build_sentiment_input",
+              "asset_type": "codegraph_trace",
+              "source_path": "codegraph://sentiment_pipeline.py#build_sentiment_input",
+              "score": 0.4074,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 0.3878,
+              "strategy": "grep_lexical"
+            }
+          ]
+        },
+        {
+          "query": "Do not drop empty-title samples sentiment input builder",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": null,
+          "keyword_hit@k": true,
+          "mrr": 0.3333333333333333,
+          "latency_ms": 9.37,
+          "top_results": [
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 0.7333,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "codegraph_sentiment_pipeline.py_0bbdb595169c",
+              "title": "CodeGraph trace: build_sentiment_input",
+              "asset_type": "codegraph_trace",
+              "source_path": "codegraph://sentiment_pipeline.py#build_sentiment_input",
+              "score": 0.6481,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 0.463,
+              "strategy": "grep_lexical"
+            }
+          ]
+        },
+        {
+          "query": "case_004 empty title failed because body preview was missing",
+          "doc_hit@k": true,
+          "symbol_hit@k": null,
+          "file_hit@k": null,
+          "keyword_hit@k": true,
+          "mrr": 1.0,
+          "latency_ms": 10.55,
+          "top_results": [
+            {
+              "asset_id": "harness_reports_W6_CONTEXT_METRICS.json_3342f1537ceb",
+              "title": "Harness Report: case_004_empty_title_sentiment",
+              "asset_type": "harness_report",
+              "source_path": "W6_CONTEXT_METRICS.json",
+              "score": 0.2727,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "harness_reports_W9_AGENTIC_CONTEXT_METRICS.json_698ce78f9b49",
+              "title": "Harness Report: case_004_empty_title_sentiment",
+              "asset_type": "harness_report",
+              "source_path": "W9_AGENTIC_CONTEXT_METRICS.json",
+              "score": 0.2647,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "harness_reports_W6_CONTEXT_METRICS.json_1903f8a1fb2d",
+              "title": "Harness Report: case_004_empty_title_sentiment",
+              "asset_type": "harness_report",
+              "source_path": "W6_CONTEXT_METRICS.json",
+              "score": 0.2647,
+              "strategy": "grep_lexical"
+            }
+          ]
+        },
+        {
+          "query": "fix should happen in sentiment input builder not dataset loader",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": true,
+          "keyword_hit@k": true,
+          "mrr": 0.2,
+          "latency_ms": 10.59,
+          "top_results": [
+            {
+              "asset_id": "codegraph_sentiment_pipeline.py_0bbdb595169c",
+              "title": "CodeGraph trace: build_sentiment_input",
+              "asset_type": "codegraph_trace",
+              "source_path": "codegraph://sentiment_pipeline.py#build_sentiment_input",
+              "score": 0.6481,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "codegraph_dataset_loader.py_46d27b3d3040",
+              "title": "CodeGraph trace: should_keep_item",
+              "asset_type": "codegraph_trace",
+              "source_path": "codegraph://dataset_loader.py#should_keep_item",
+              "score": 0.5741,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 0.5333,
+              "strategy": "grep_lexical"
+            }
+          ]
+        },
+        {
+          "query": "use article body preview after trimming whitespace for empty news title",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": null,
+          "keyword_hit@k": true,
+          "mrr": 1.0,
+          "latency_ms": 8.81,
+          "top_results": [
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 0.4694,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "project_repo_dataset_loader.py_adf1012e0cdb",
+              "title": "dataset_loader.py::normalize_news_item",
+              "asset_type": "code_symbol",
+              "source_path": "dataset_loader.py",
+              "score": 0.4118,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 0.3333,
+              "strategy": "grep_lexical"
+            }
+          ]
+        },
+        {
+          "query": "avoid sending an empty string to the sentiment model",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": null,
+          "keyword_hit@k": true,
+          "mrr": 0.3333333333333333,
+          "latency_ms": 9.33,
+          "top_results": [
+            {
+              "asset_id": "codegraph_sentiment_pipeline.py_0bbdb595169c",
+              "title": "CodeGraph trace: build_sentiment_input",
+              "asset_type": "codegraph_trace",
+              "source_path": "codegraph://sentiment_pipeline.py#build_sentiment_input",
+              "score": 0.4074,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 0.3333,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 0.3265,
+              "strategy": "grep_lexical"
+            }
+          ]
+        },
+        {
+          "query": "build_sentiment_input function in sentiment_pipeline.py",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": true,
+          "keyword_hit@k": true,
+          "mrr": 0.5,
+          "latency_ms": 8.86,
+          "top_results": [
+            {
+              "asset_id": "codegraph_sentiment_pipeline.py_0bbdb595169c",
+              "title": "CodeGraph trace: build_sentiment_input",
+              "asset_type": "codegraph_trace",
+              "source_path": "codegraph://sentiment_pipeline.py#build_sentiment_input",
+              "score": 1.7222,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 1.3333,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "codegraph_dataset_loader.py_b8cee25c3bdd",
+              "title": "CodeGraph trace: normalize_news_item",
+              "asset_type": "codegraph_trace",
+              "source_path": "codegraph://dataset_loader.py#normalize_news_item",
+              "score": 0.2642,
+              "strategy": "grep_lexical"
+            }
+          ]
+        },
+        {
+          "query": "normalize_news_item default source unknown title body",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": true,
+          "keyword_hit@k": true,
+          "mrr": 1.0,
+          "latency_ms": 13.15,
+          "top_results": [
+            {
+              "asset_id": "project_repo_dataset_loader.py_adf1012e0cdb",
+              "title": "dataset_loader.py::normalize_news_item",
+              "asset_type": "code_symbol",
+              "source_path": "dataset_loader.py",
+              "score": 1.3529,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "codegraph_dataset_loader.py_b8cee25c3bdd",
+              "title": "CodeGraph trace: normalize_news_item",
+              "asset_type": "codegraph_trace",
+              "source_path": "codegraph://dataset_loader.py#normalize_news_item",
+              "score": 1.0,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "project_repo_dataset_loader.py_6b5284565717",
+              "title": "dataset_loader.py::should_keep_item",
+              "asset_type": "code_symbol",
+              "source_path": "dataset_loader.py",
+              "score": 0.5333,
+              "strategy": "grep_lexical"
+            }
+          ]
+        },
+        {
+          "query": "should_keep_item checks source before keeping news item",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": true,
+          "keyword_hit@k": true,
+          "mrr": 1.0,
+          "latency_ms": 13.56,
+          "top_results": [
+            {
+              "asset_id": "project_repo_dataset_loader.py_6b5284565717",
+              "title": "dataset_loader.py::should_keep_item",
+              "asset_type": "code_symbol",
+              "source_path": "dataset_loader.py",
+              "score": 1.1333,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "codegraph_dataset_loader.py_46d27b3d3040",
+              "title": "CodeGraph trace: should_keep_item",
+              "asset_type": "codegraph_trace",
+              "source_path": "codegraph://dataset_loader.py#should_keep_item",
+              "score": 1.0,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "project_repo_dataset_loader.py_adf1012e0cdb",
+              "title": "dataset_loader.py::normalize_news_item",
+              "asset_type": "code_symbol",
+              "source_path": "dataset_loader.py",
+              "score": 0.7059,
+              "strategy": "grep_lexical"
+            }
+          ]
+        },
+        {
+          "query": "empty title quick fix dropped samples reduced recall local incident monitoring",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": null,
+          "keyword_hit@k": true,
+          "mrr": 1.0,
+          "latency_ms": 10.6,
+          "top_results": [
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 0.3889,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 0.2,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 0.1429,
+              "strategy": "grep_lexical"
+            }
+          ]
+        },
+        {
+          "query": "keep one sentiment input per news item empty title",
+          "doc_hit@k": false,
+          "symbol_hit@k": true,
+          "file_hit@k": null,
+          "keyword_hit@k": false,
+          "mrr": 0,
+          "latency_ms": 9.14,
+          "top_results": [
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 1.0,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "project_repo_dataset_loader.py_adf1012e0cdb",
+              "title": "dataset_loader.py::normalize_news_item",
+              "asset_type": "code_symbol",
+              "source_path": "dataset_loader.py",
+              "score": 0.7059,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "codegraph_sentiment_pipeline.py_0bbdb595169c",
+              "title": "CodeGraph trace: build_sentiment_input",
+              "asset_type": "codegraph_trace",
+              "source_path": "codegraph://sentiment_pipeline.py#build_sentiment_input",
+              "score": 0.6852,
+              "strategy": "grep_lexical"
+            }
+          ]
+        },
+        {
+          "query": "CodeGraph trace build_sentiment_input impact sentiment_pipeline.py",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": true,
+          "keyword_hit@k": true,
+          "mrr": 1.0,
+          "latency_ms": 9.27,
+          "top_results": [
+            {
+              "asset_id": "codegraph_sentiment_pipeline.py_0bbdb595169c",
+              "title": "CodeGraph trace: build_sentiment_input",
+              "asset_type": "codegraph_trace",
+              "source_path": "codegraph://sentiment_pipeline.py#build_sentiment_input",
+              "score": 1.7778,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 1.3333,
+              "strategy": "grep_lexical"
+            },
+            {
+              "asset_id": "codegraph_dataset_loader.py_b8cee25c3bdd",
+              "title": "CodeGraph trace: normalize_news_item",
+              "asset_type": "codegraph_trace",
+              "source_path": "codegraph://dataset_loader.py#normalize_news_item",
+              "score": 0.3208,
+              "strategy": "grep_lexical"
+            }
+          ]
+        }
+      ]
+    },
+    "hybrid": {
+      "doc_hit@5": 1.0,
+      "symbol_hit@5": 1.0,
+      "file_hit@5": 1.0,
+      "keyword_hit@5": 1.0,
+      "mrr": 0.5375,
+      "avg_latency_ms": 193.62,
+      "results": [
+        {
+          "query": "empty title sentiment fallback body[:80] unknown",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": null,
+          "keyword_hit@k": true,
+          "mrr": 0.3333333333333333,
+          "latency_ms": 229.79,
+          "top_results": [
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 4.0912,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 2.1,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 2.6,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        },
+        {
+          "query": "Do not drop empty-title samples sentiment input builder",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": null,
+          "keyword_hit@k": true,
+          "mrr": 0.5,
+          "latency_ms": 202.9,
+          "top_results": [
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 4.723,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 2.4453,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 2.2231,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        },
+        {
+          "query": "case_004 empty title failed because body preview was missing",
+          "doc_hit@k": true,
+          "symbol_hit@k": null,
+          "file_hit@k": null,
+          "keyword_hit@k": true,
+          "mrr": 0.25,
+          "latency_ms": 175.14,
+          "top_results": [
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 2.4877,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 0.2818,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 0.5545,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        },
+        {
+          "query": "fix should happen in sentiment input builder not dataset loader",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": true,
+          "keyword_hit@k": true,
+          "mrr": 0.5,
+          "latency_ms": 229.64,
+          "top_results": [
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 4.0436,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 2.8,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 1.9,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        },
+        {
+          "query": "use article body preview after trimming whitespace for empty news title",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": null,
+          "keyword_hit@k": true,
+          "mrr": 0.3333333333333333,
+          "latency_ms": 185.17,
+          "top_results": [
+            {
+              "asset_id": "project_repo_dataset_loader.py_adf1012e0cdb",
+              "title": "dataset_loader.py::normalize_news_item",
+              "asset_type": "code_symbol",
+              "source_path": "dataset_loader.py",
+              "score": 3.4977,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 1.2861,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 1.1,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        },
+        {
+          "query": "avoid sending an empty string to the sentiment model",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": null,
+          "keyword_hit@k": true,
+          "mrr": 0.3333333333333333,
+          "latency_ms": 193.21,
+          "top_results": [
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 3.869,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 2.0444,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 2.6,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        },
+        {
+          "query": "build_sentiment_input function in sentiment_pipeline.py",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": true,
+          "keyword_hit@k": true,
+          "mrr": 1.0,
+          "latency_ms": 194.3,
+          "top_results": [
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 5.6278,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 2.4889,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 2.3778,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        },
+        {
+          "query": "normalize_news_item default source unknown title body",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": true,
+          "keyword_hit@k": true,
+          "mrr": 1.0,
+          "latency_ms": 182.04,
+          "top_results": [
+            {
+              "asset_id": "project_repo_dataset_loader.py_adf1012e0cdb",
+              "title": "dataset_loader.py::normalize_news_item",
+              "asset_type": "code_symbol",
+              "source_path": "dataset_loader.py",
+              "score": 4.7889,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 2.2556,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 0.5444,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        },
+        {
+          "query": "should_keep_item checks source before keeping news item",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": true,
+          "keyword_hit@k": true,
+          "mrr": 1.0,
+          "latency_ms": 195.78,
+          "top_results": [
+            {
+              "asset_id": "project_repo_dataset_loader.py_6b5284565717",
+              "title": "dataset_loader.py::should_keep_item",
+              "asset_type": "code_symbol",
+              "source_path": "dataset_loader.py",
+              "score": 4.7,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 2.55,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 1.725,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        },
+        {
+          "query": "empty title quick fix dropped samples reduced recall local incident monitoring",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": null,
+          "keyword_hit@k": true,
+          "mrr": 0.5,
+          "latency_ms": 165.29,
+          "top_results": [
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 3.5059,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 1.1,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 0.3727,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        },
+        {
+          "query": "keep one sentiment input per news item empty title",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": null,
+          "keyword_hit@k": true,
+          "mrr": 0.5,
+          "latency_ms": 183.24,
+          "top_results": [
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 4.3913,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 2.6104,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 1.966,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        },
+        {
+          "query": "CodeGraph trace build_sentiment_input impact sentiment_pipeline.py",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": true,
+          "keyword_hit@k": true,
+          "mrr": 0.2,
+          "latency_ms": 186.93,
+          "top_results": [
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 5.55,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 2.3,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 2.3,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        }
+      ]
+    },
+    "codegraph": {
+      "doc_hit@5": 1.0,
+      "symbol_hit@5": 1.0,
+      "file_hit@5": 1.0,
+      "keyword_hit@5": 1.0,
+      "mrr": 0.6042,
+      "avg_latency_ms": 2632.4,
+      "results": [
+        {
+          "query": "empty title sentiment fallback body[:80] unknown",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": null,
+          "keyword_hit@k": true,
+          "mrr": 0.3333333333333333,
+          "latency_ms": 4144.01,
+          "top_results": [
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 4.0912,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 2.1,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 2.6,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        },
+        {
+          "query": "Do not drop empty-title samples sentiment input builder",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": null,
+          "keyword_hit@k": true,
+          "mrr": 0.5,
+          "latency_ms": 3037.04,
+          "top_results": [
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 4.723,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 2.4453,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 2.2231,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        },
+        {
+          "query": "case_004 empty title failed because body preview was missing",
+          "doc_hit@k": true,
+          "symbol_hit@k": null,
+          "file_hit@k": null,
+          "keyword_hit@k": true,
+          "mrr": 0.25,
+          "latency_ms": 614.01,
+          "top_results": [
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 2.4877,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 0.2818,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 0.5545,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        },
+        {
+          "query": "fix should happen in sentiment input builder not dataset loader",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": true,
+          "keyword_hit@k": true,
+          "mrr": 0.5,
+          "latency_ms": 2720.36,
+          "top_results": [
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 4.0436,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 2.8,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 1.9,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        },
+        {
+          "query": "use article body preview after trimming whitespace for empty news title",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": null,
+          "keyword_hit@k": true,
+          "mrr": 0.3333333333333333,
+          "latency_ms": 2657.5,
+          "top_results": [
+            {
+              "asset_id": "project_repo_dataset_loader.py_adf1012e0cdb",
+              "title": "dataset_loader.py::normalize_news_item",
+              "asset_type": "code_symbol",
+              "source_path": "dataset_loader.py",
+              "score": 3.4977,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 1.2861,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 1.1,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        },
+        {
+          "query": "avoid sending an empty string to the sentiment model",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": null,
+          "keyword_hit@k": true,
+          "mrr": 0.3333333333333333,
+          "latency_ms": 2705.61,
+          "top_results": [
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 3.869,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 2.0444,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 2.6,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        },
+        {
+          "query": "build_sentiment_input function in sentiment_pipeline.py",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": true,
+          "keyword_hit@k": true,
+          "mrr": 1.0,
+          "latency_ms": 2666.34,
+          "top_results": [
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 5.6278,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 2.4889,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 2.3778,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        },
+        {
+          "query": "normalize_news_item default source unknown title body",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": true,
+          "keyword_hit@k": true,
+          "mrr": 1.0,
+          "latency_ms": 2576.55,
+          "top_results": [
+            {
+              "asset_id": "project_repo_dataset_loader.py_adf1012e0cdb",
+              "title": "dataset_loader.py::normalize_news_item",
+              "asset_type": "code_symbol",
+              "source_path": "dataset_loader.py",
+              "score": 4.7889,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 2.2556,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 0.5444,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        },
+        {
+          "query": "should_keep_item checks source before keeping news item",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": true,
+          "keyword_hit@k": true,
+          "mrr": 1.0,
+          "latency_ms": 2807.62,
+          "top_results": [
+            {
+              "asset_id": "project_repo_dataset_loader.py_6b5284565717",
+              "title": "dataset_loader.py::should_keep_item",
+              "asset_type": "code_symbol",
+              "source_path": "dataset_loader.py",
+              "score": 4.7,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 2.55,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 1.725,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        },
+        {
+          "query": "empty title quick fix dropped samples reduced recall local incident monitoring",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": null,
+          "keyword_hit@k": true,
+          "mrr": 0.5,
+          "latency_ms": 2619.94,
+          "top_results": [
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 3.5059,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 1.1,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 0.3727,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        },
+        {
+          "query": "keep one sentiment input per news item empty title",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": null,
+          "keyword_hit@k": true,
+          "mrr": 0.5,
+          "latency_ms": 2651.21,
+          "top_results": [
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 4.3913,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_history_issue_empty_title.md_9fc9990e6389",
+              "title": "History Issue: empty title sentiment crash",
+              "asset_type": "issue",
+              "source_path": "history_issue_empty_title.md",
+              "score": 2.6104,
+              "strategy": "hybrid_lexical_symbol_graph"
+            },
+            {
+              "asset_id": "local_docs_experiment_title_fallback.md_413a94faf014",
+              "title": "Experiment Note: title fallback strategy",
+              "asset_type": "experiment",
+              "source_path": "experiment_title_fallback.md",
+              "score": 1.966,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        },
+        {
+          "query": "CodeGraph trace build_sentiment_input impact sentiment_pipeline.py",
+          "doc_hit@k": true,
+          "symbol_hit@k": true,
+          "file_hit@k": true,
+          "keyword_hit@k": true,
+          "mrr": 1.0,
+          "latency_ms": 2388.55,
+          "top_results": [
+            {
+              "asset_id": "codegraph:build_sentiment_input",
+              "title": "CodeGraph trace: build_sentiment_input",
+              "asset_type": "codegraph_trace",
+              "source_path": "sentiment_pipeline.py",
+              "score": 1.0,
+              "strategy": "codegraph_cli_trace"
+            },
+            {
+              "asset_id": "codegraph_context:function:2e2d5b614bdeb1870ed3eb0dea2c4558",
+              "title": "CodeGraph context: build_sentiment_input",
+              "asset_type": "codegraph_trace",
+              "source_path": "sentiment_pipeline.py",
+              "score": 0.95,
+              "strategy": "codegraph_cli_context"
+            },
+            {
+              "asset_id": "project_repo_sentiment_pipeline.py_f4ffdd592518",
+              "title": "sentiment_pipeline.py::build_sentiment_input",
+              "asset_type": "code_symbol",
+              "source_path": "sentiment_pipeline.py",
+              "score": 5.55,
+              "strategy": "hybrid_lexical_symbol_graph"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

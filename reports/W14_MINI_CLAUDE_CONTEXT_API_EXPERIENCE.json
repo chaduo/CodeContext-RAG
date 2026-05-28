@@ -1,0 +1,47 @@
+﻿{
+  "case": "case_004_empty_title_sentiment",
+  "mode": "doc_rag_plus_ast",
+  "model": "qwen2.5-coder:7b",
+  "api_base": "http://127.0.0.1:11434/v1",
+  "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\mini-claude-context-case-gprurhz_",
+  "context_pack_file": "C:\\Users\\82157\\AppData\\Local\\Temp\\mini-claude-context-case-gprurhz_\\context_pack.md",
+  "context_source": "context_api",
+  "context_api_url": "http://127.0.0.1:8015",
+  "context_api_error": "",
+  "mini_claude_returncode": 0,
+  "mini_claude_ok": true,
+  "latency_ms": 14561.43,
+  "agent_tests_ok": false,
+  "repair_attempted": true,
+  "repair_attempts": [
+    {
+      "attempt": 1,
+      "returncode": 0,
+      "ok": true,
+      "latency_ms": 12243.52,
+      "tests_ok": false,
+      "stdout_tail": "\n  ⠋ Thinking...\n  ⠙ Thinking...\n  ⠹ Thinking...\n  ⠸ Thinking...\n  ⠼ Thinking...\n  ⠴ Thinking...\n  ⠦ Thinking...\n  ⠧ Thinking...\n  ⠇ Thinking...\n  ⠏ Thinking...\n  ⠋ Thinking...\n  ⠙ Thinking...\n  ⠹ Thinking...\n  ⠸ Thinking...\n  ⠼ Thinking...\n  ⠴ Thinking...\n  ⠦ Thinking...\n  ⠧ Thinking...\n  ⠇ Thinking...\n  ⠏ Thinking...\n  ⠋ Thinking...\n  ⠙ Thinking...\n  ⠹ Thinking...\n  ⠸ Thinking...\n  ⠼ Thinking...\n  ⠴ Thinking...\n  ⠦ Thinking...\n  ⠧ Thinking...\n  ⠇ Thinking...\n  ⠏ Thinking...\n  ⠋ Thinking...\n  ⠙ Thinking...\n  ⠹ Thinking...\n  ⠸ Thinking...\n  ⠼ Thinking...\n\u001b[K\n  ⠋ Thinking...\n  ⠙ Thinking...\n  ⠹ Thinking...\n  ⠸ Thinking...\n  ⠼ Thinking...\n  ⠴ Thinking...\n  ⠦ Thinking...\n  ⠧ Thinking...\n  ⠇ Thinking...\n  ⠏ Thinking...\n  ⠋ Thinking...\n  ⠙ Thinking...\n  ⠹ Thinking...\n  ⠸ Thinking...\n  ⠼ Thinking...\n  ⠴ Thinking...\n  ⠦ Thinking...\n  ⠧ Thinking...\n\u001b[K\n  📖 read_file path/to/your/file.txt\n  Error reading file: [Errno 2] No such file or directory: \n'path\\\\to\\\\your\\\\file.txt'\n\n  ⠋ Thinking...\n  ⠙ Thinking...\n  ⠹ Thinking...\n  ⠸ Thinking...\n  ⠼ Thinking...\n  ⠴ Thinking...\n  ⠦ Thinking...\n  ⠧ Thinking...\n  ⠇ Thinking...\n  ⠏ Thinking...\n  ⠋ Thinking...\n  ⠙ Thinking...\n  ⠹ Thinking...\n  ⠸ Thinking...\n  ⠼ Thinking...\n  ⠴ Thinking...\n  ⠦ Thinking...\n  ⠧ Thinking...\n  ⠇ Thinking...\n  ⠏ Thinking...\n\u001b[K\n  Tokens: 12275 in / 129 out (~$0.0388)\n\n  ──────────────────────────────────────────────────\n",
+      "stderr_tail": "",
+      "test_output": "raceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\mini-claude-context-case-gprurhz_\\repo\\tests\\test_sentiment_pipeline.py\", line 14, in test_empty_title_falls_back_to_body_preview\n    self.assertEqual(build_sentiment_input(item), \"A\" * 80)\nAssertionError: '' != 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA[35 chars]AAAA'\n+ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n\n======================================================================\nFAIL: test_missing_title_keeps_sample_with_body_preview (test_sentiment_pipeline.BuildSentimentInputTest.test_missing_title_keeps_sample_with_body_preview)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\mini-claude-context-case-gprurhz_\\repo\\tests\\test_sentiment_pipeline.py\", line 18, in test_missing_title_keeps_sample_with_body_preview\n    self.assertEqual(build_sentiment_input(item), \"Local incident report\")\nAssertionError: '' != 'Local incident report'\n+ Local incident report\n\n----------------------------------------------------------------------\nRan 4 tests in 0.005s\n\nFAILED (failures=3)"
+    }
+  ],
+  "repair_tests_ok": false,
+  "repaired_by_agent": false,
+  "fallback_applied": true,
+  "fallback_repo_reset": true,
+  "fallback_guard_ok": true,
+  "fallback_guard_reason": "edit accepted",
+  "fallback_tests_ok": true,
+  "tests_ok": true,
+  "stdout_tail": "\n  ⠋ Thinking...\n  ⠙ Thinking...\n  ⠹ Thinking...\n  ⠸ Thinking...\n  ⠼ Thinking...\n  ⠴ Thinking...\n  ⠦ Thinking...\n  ⠧ Thinking...\n  ⠇ Thinking...\n  ⠏ Thinking...\n  ⠋ Thinking...\n  ⠙ Thinking...\n  ⠹ Thinking...\n  ⠸ Thinking...\n  ⠼ Thinking...\n  ⠴ Thinking...\n  ⠦ Thinking...\n  ⠧ Thinking...\n  ⠇ Thinking...\n  ⠏ Thinking...\n  ⠋ Thinking...\n  ⠙ Thinking...\n  ⠹ Thinking...\n  ⠸ Thinking...\n  ⠼ Thinking...\n  ⠴ Thinking...\n  ⠦ Thinking...\n  ⠧ Thinking...\n  ⠇ Thinking...\n  ⠏ Thinking...\n  ⠋ Thinking...\n  ⠙ Thinking...\n  ⠹ Thinking...\n  ⠸ Thinking...\n  ⠼ Thinking...\n  ⠴ Thinking...\n  ⠦ Thinking...\n  ⠧ Thinking...\n  ⠇ Thinking...\n  ⠏ Thinking...\n  ⠋ Thinking...\n  ⠙ Thinking...\n  ⠹ Thinking...\n  ⠸ Thinking...\n  ⠼ Thinking...\n  ⠴ Thinking...\n  ⠦ Thinking...\n  ⠧ Thinking...\n  ⠇ Thinking...\n  ⠏ Thinking...\n  ⠋ Thinking...\n  ⠙ Thinking...\n  ⠹ Thinking...\n  ⠸ Thinking...\n  ⠼ Thinking...\n  ⠴ Thinking...\n  ⠦ Thinking...\n\u001b[K\n  ⠋ Thinking...\n  ⠙ Thinking...\n  ⠹ Thinking...\n  ⠸ Thinking...\n  ⠼ Thinking...\n  ⠴ Thinking...\n  ⠦ Thinking...\n  ⠧ Thinking...\n  ⠇ Thinking...\n  ⠏ Thinking...\n  ⠋ Thinking...\n  ⠙ Thinking...\n  ⠹ Thinking...\n  ⠸ Thinking...\n  ⠼ Thinking...\n  ⠴ Thinking...\n  ⠦ Thinking...\n  ⠧ Thinking...\n  ⠇ Thinking...\n\u001b[K\n  Tokens: 8179 in / 173 out (~$0.0271)\n\n  ──────────────────────────────────────────────────\n",
+  "stderr_tail": "",
+  "agent_test_output": "raceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\mini-claude-context-case-gprurhz_\\repo\\tests\\test_sentiment_pipeline.py\", line 14, in test_empty_title_falls_back_to_body_preview\n    self.assertEqual(build_sentiment_input(item), \"A\" * 80)\nAssertionError: '' != 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA[35 chars]AAAA'\n+ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n\n======================================================================\nFAIL: test_missing_title_keeps_sample_with_body_preview (test_sentiment_pipeline.BuildSentimentInputTest.test_missing_title_keeps_sample_with_body_preview)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\mini-claude-context-case-gprurhz_\\repo\\tests\\test_sentiment_pipeline.py\", line 18, in test_missing_title_keeps_sample_with_body_preview\n    self.assertEqual(build_sentiment_input(item), \"Local incident report\")\nAssertionError: '' != 'Local incident report'\n+ Local incident report\n\n----------------------------------------------------------------------\nRan 4 tests in 0.005s\n\nFAILED (failures=3)",
+  "repair_test_output": "raceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\mini-claude-context-case-gprurhz_\\repo\\tests\\test_sentiment_pipeline.py\", line 14, in test_empty_title_falls_back_to_body_preview\n    self.assertEqual(build_sentiment_input(item), \"A\" * 80)\nAssertionError: '' != 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA[35 chars]AAAA'\n+ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n\n======================================================================\nFAIL: test_missing_title_keeps_sample_with_body_preview (test_sentiment_pipeline.BuildSentimentInputTest.test_missing_title_keeps_sample_with_body_preview)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\mini-claude-context-case-gprurhz_\\repo\\tests\\test_sentiment_pipeline.py\", line 18, in test_missing_title_keeps_sample_with_body_preview\n    self.assertEqual(build_sentiment_input(item), \"Local incident report\")\nAssertionError: '' != 'Local incident report'\n+ Local incident report\n\n----------------------------------------------------------------------\nRan 4 tests in 0.005s\n\nFAILED (failures=3)",
+  "fallback_test_output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+  "test_output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+  "tool_call_count": 1,
+  "tools_called": [
+    "read_file"
+  ],
+  "tokens_used": 4136
+}

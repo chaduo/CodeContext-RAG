@@ -1,0 +1,145 @@
+{
+  "metric_notes": {
+    "target_symbol_hit@k": "Measured on eval-harness coding cases from returned context symbols.",
+    "tool_call_reduction_est": "Estimated first-round context acquisition calls: file-level grep/search + file reads vs Repo-Map target read.",
+    "context_token_reduction": "Measured on current tiny harness files; not representative of large repositories."
+  },
+  "summary": {
+    "cases": 4,
+    "top_k": 3,
+    "grep_target_symbol_hit@k": 0.0,
+    "ast_target_symbol_hit@k": 1.0,
+    "doc_ast_target_symbol_hit@k": 1.0,
+    "avg_full_file_context_tokens": 14.5,
+    "avg_ast_symbol_context_tokens": 13.75,
+    "avg_doc_ast_context_tokens": 179.25,
+    "code_only_context_token_reduction_vs_full_file": 0.05172413793103448,
+    "avg_file_level_tool_calls_est": 2.5,
+    "avg_repomap_tool_calls_est": 1.0,
+    "tool_call_reduction_est": 0.6,
+    "deterministic_patch_pass_rate": {
+      "grep_agent": {
+        "cases": 4,
+        "tests_passed": 2,
+        "pass_rate": 0.5
+      },
+      "ast_rag": {
+        "cases": 4,
+        "tests_passed": 3,
+        "pass_rate": 0.75
+      },
+      "doc_rag_plus_ast": {
+        "cases": 4,
+        "tests_passed": 4,
+        "pass_rate": 1.0
+      },
+      "agentic_rag": {
+        "cases": 4,
+        "tests_passed": 4,
+        "pass_rate": 1.0
+      }
+    },
+    "retrieval_comparison_top5": {
+      "no_rag": {
+        "doc_hit@5": 0.0,
+        "symbol_hit@5": 0.0,
+        "file_hit@5": 0.0,
+        "keyword_hit@5": 0.16666666666666666,
+        "mrr": 0.0
+      },
+      "grep": {
+        "doc_hit@5": 0.9166666666666666,
+        "symbol_hit@5": 1.0,
+        "file_hit@5": 1.0,
+        "keyword_hit@5": 0.9166666666666666,
+        "mrr": 0.6417
+      },
+      "hybrid": {
+        "doc_hit@5": 1.0,
+        "symbol_hit@5": 1.0,
+        "file_hit@5": 1.0,
+        "keyword_hit@5": 1.0,
+        "mrr": 0.5375
+      },
+      "codegraph": {
+        "doc_hit@5": 1.0,
+        "symbol_hit@5": 1.0,
+        "file_hit@5": 1.0,
+        "keyword_hit@5": 1.0,
+        "mrr": 0.6042
+      }
+    }
+  },
+  "rows": [
+    {
+      "case": "case_001_safe_divide",
+      "expected_symbols": [
+        "safe_divide"
+      ],
+      "grep_files": [
+        "math_utils.py"
+      ],
+      "grep_symbol_hit": false,
+      "ast_symbol_hit": true,
+      "doc_ast_symbol_hit": true,
+      "full_file_context_tokens": 7,
+      "ast_symbol_context_tokens": 7,
+      "doc_ast_context_tokens": 39,
+      "file_level_tool_calls_est": 2,
+      "repomap_tool_calls_est": 1
+    },
+    {
+      "case": "case_002_normalize_username",
+      "expected_symbols": [
+        "normalize_username"
+      ],
+      "grep_files": [
+        "user_utils.py"
+      ],
+      "grep_symbol_hit": false,
+      "ast_symbol_hit": true,
+      "doc_ast_symbol_hit": true,
+      "full_file_context_tokens": 4,
+      "ast_symbol_context_tokens": 4,
+      "doc_ast_context_tokens": 220,
+      "file_level_tool_calls_est": 2,
+      "repomap_tool_calls_est": 1
+    },
+    {
+      "case": "case_003_display_name_fallback",
+      "expected_symbols": [
+        "prepare_display_name"
+      ],
+      "grep_files": [
+        "display_templates.py",
+        "user_profile.py"
+      ],
+      "grep_symbol_hit": false,
+      "ast_symbol_hit": true,
+      "doc_ast_symbol_hit": true,
+      "full_file_context_tokens": 21,
+      "ast_symbol_context_tokens": 18,
+      "doc_ast_context_tokens": 291,
+      "file_level_tool_calls_est": 3,
+      "repomap_tool_calls_est": 1
+    },
+    {
+      "case": "case_004_empty_title_sentiment",
+      "expected_symbols": [
+        "build_sentiment_input"
+      ],
+      "grep_files": [
+        "sentiment_pipeline.py",
+        "dataset_loader.py"
+      ],
+      "grep_symbol_hit": false,
+      "ast_symbol_hit": true,
+      "doc_ast_symbol_hit": true,
+      "full_file_context_tokens": 26,
+      "ast_symbol_context_tokens": 26,
+      "doc_ast_context_tokens": 167,
+      "file_level_tool_calls_est": 3,
+      "repomap_tool_calls_est": 1
+    }
+  ]
+}

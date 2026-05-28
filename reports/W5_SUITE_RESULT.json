@@ -1,0 +1,560 @@
+{
+  "cases": [
+    "case_001_safe_divide",
+    "case_002_normalize_username",
+    "case_003_display_name_fallback",
+    "case_004_empty_title_sentiment"
+  ],
+  "modes": [
+    "no_rag",
+    "grep_agent",
+    "token_rag",
+    "ast_rag",
+    "doc_rag",
+    "doc_rag_plus_ast"
+  ],
+  "summary": {
+    "total_runs": 24,
+    "patch_generated": "16/24",
+    "patch_apply_rate": "15/16",
+    "test_pass_rate": "9/24",
+    "bad_patch_block_rate": "1/1",
+    "by_mode": {
+      "no_rag": {
+        "cases": 4,
+        "patch_generated": 0,
+        "guard_blocked": 0,
+        "tests_passed": 0
+      },
+      "grep_agent": {
+        "cases": 4,
+        "patch_generated": 4,
+        "guard_blocked": 0,
+        "tests_passed": 2
+      },
+      "token_rag": {
+        "cases": 4,
+        "patch_generated": 4,
+        "guard_blocked": 1,
+        "tests_passed": 0
+      },
+      "ast_rag": {
+        "cases": 4,
+        "patch_generated": 4,
+        "guard_blocked": 0,
+        "tests_passed": 3
+      },
+      "doc_rag": {
+        "cases": 4,
+        "patch_generated": 0,
+        "guard_blocked": 0,
+        "tests_passed": 0
+      },
+      "doc_rag_plus_ast": {
+        "cases": 4,
+        "patch_generated": 4,
+        "guard_blocked": 0,
+        "tests_passed": 4
+      }
+    }
+  },
+  "results": [
+    {
+      "case": "case_001_safe_divide",
+      "mode": "no_rag",
+      "context_count": 0,
+      "context": [],
+      "patch_generated": false,
+      "guard_ok": true,
+      "guard_reason": "no patch generated",
+      "tests_ok": false,
+      "test_output": ".E\n======================================================================\nERROR: test_zero_division_returns_none (test_math_utils.SafeDivideTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-4s0ry8ze\\repo\\tests\\test_math_utils.py\", line 11, in test_zero_division_returns_none\n    self.assertIsNone(safe_divide(6, 0))\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-4s0ry8ze\\repo\\math_utils.py\", line 2, in safe_divide\n    return a / b\nZeroDivisionError: division by zero\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nFAILED (errors=1)",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-4s0ry8ze"
+    },
+    {
+      "case": "case_001_safe_divide",
+      "mode": "grep_agent",
+      "context_count": 1,
+      "context": [
+        {
+          "file_path": "math_utils.py",
+          "symbol_name": null,
+          "source_type": "code_grep",
+          "score": 2.0
+        }
+      ],
+      "patch_generated": true,
+      "guard_ok": true,
+      "guard_reason": "patch applied",
+      "tests_ok": true,
+      "test_output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-whjwmd3s"
+    },
+    {
+      "case": "case_001_safe_divide",
+      "mode": "token_rag",
+      "context_count": 1,
+      "context": [
+        {
+          "file_path": "math_utils.py",
+          "symbol_name": null,
+          "source_type": "code_token",
+          "score": 0.5264
+        }
+      ],
+      "patch_generated": true,
+      "guard_ok": false,
+      "guard_reason": "syntax error: invalid syntax at line 2",
+      "tests_ok": false,
+      "test_output": "",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-kele7hel"
+    },
+    {
+      "case": "case_001_safe_divide",
+      "mode": "ast_rag",
+      "context_count": 1,
+      "context": [
+        {
+          "file_path": "math_utils.py",
+          "symbol_name": "safe_divide",
+          "source_type": "code_symbol",
+          "score": 0.7268
+        }
+      ],
+      "patch_generated": true,
+      "guard_ok": true,
+      "guard_reason": "patch applied",
+      "tests_ok": true,
+      "test_output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-wes_cz9k"
+    },
+    {
+      "case": "case_001_safe_divide",
+      "mode": "doc_rag",
+      "context_count": 0,
+      "context": [],
+      "patch_generated": false,
+      "guard_ok": true,
+      "guard_reason": "no patch generated",
+      "tests_ok": false,
+      "test_output": ".E\n======================================================================\nERROR: test_zero_division_returns_none (test_math_utils.SafeDivideTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-oqj60k4y\\repo\\tests\\test_math_utils.py\", line 11, in test_zero_division_returns_none\n    self.assertIsNone(safe_divide(6, 0))\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-oqj60k4y\\repo\\math_utils.py\", line 2, in safe_divide\n    return a / b\nZeroDivisionError: division by zero\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nFAILED (errors=1)",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-oqj60k4y"
+    },
+    {
+      "case": "case_001_safe_divide",
+      "mode": "doc_rag_plus_ast",
+      "context_count": 1,
+      "context": [
+        {
+          "file_path": "math_utils.py",
+          "symbol_name": "safe_divide",
+          "source_type": "code_symbol",
+          "score": 0.7268
+        }
+      ],
+      "patch_generated": true,
+      "guard_ok": true,
+      "guard_reason": "patch applied",
+      "tests_ok": true,
+      "test_output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-7wd2sui1"
+    },
+    {
+      "case": "case_002_normalize_username",
+      "mode": "no_rag",
+      "context_count": 0,
+      "context": [],
+      "patch_generated": false,
+      "guard_ok": true,
+      "guard_reason": "no patch generated",
+      "tests_ok": false,
+      "test_output": "FF\n======================================================================\nFAIL: test_empty_becomes_anonymous (test_user_utils.NormalizeUsernameTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-demyw99q\\repo\\tests\\test_user_utils.py\", line 11, in test_empty_becomes_anonymous\n    self.assertEqual(normalize_username(\"   \"), \"anonymous\")\nAssertionError: '   ' != 'anonymous'\n-    \n+ anonymous\n\n\n======================================================================\nFAIL: test_trim_and_lowercase (test_user_utils.NormalizeUsernameTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-demyw99q\\repo\\tests\\test_user_utils.py\", line 8, in test_trim_and_lowercase\n    self.assertEqual(normalize_username(\"  Alice  \"), \"alice\")\nAssertionError: '  Alice  ' != 'alice'\n-   Alice  \n+ alice\n\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nFAILED (failures=2)",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-demyw99q"
+    },
+    {
+      "case": "case_002_normalize_username",
+      "mode": "grep_agent",
+      "context_count": 1,
+      "context": [
+        {
+          "file_path": "user_utils.py",
+          "symbol_name": null,
+          "source_type": "code_grep",
+          "score": 4.0
+        }
+      ],
+      "patch_generated": true,
+      "guard_ok": true,
+      "guard_reason": "patch applied",
+      "tests_ok": true,
+      "test_output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-1gr8lvx0"
+    },
+    {
+      "case": "case_002_normalize_username",
+      "mode": "token_rag",
+      "context_count": 1,
+      "context": [
+        {
+          "file_path": "user_utils.py",
+          "symbol_name": null,
+          "source_type": "code_token",
+          "score": 0.504
+        }
+      ],
+      "patch_generated": true,
+      "guard_ok": true,
+      "guard_reason": "patch applied",
+      "tests_ok": false,
+      "test_output": ".F\n======================================================================\nFAIL: test_trim_and_lowercase (test_user_utils.NormalizeUsernameTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-7x4o8jlz\\repo\\tests\\test_user_utils.py\", line 8, in test_trim_and_lowercase\n    self.assertEqual(normalize_username(\"  Alice  \"), \"alice\")\nAssertionError: None != 'alice'\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nFAILED (failures=1)",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-7x4o8jlz"
+    },
+    {
+      "case": "case_002_normalize_username",
+      "mode": "ast_rag",
+      "context_count": 1,
+      "context": [
+        {
+          "file_path": "user_utils.py",
+          "symbol_name": "normalize_username",
+          "source_type": "code_symbol",
+          "score": 0.6333
+        }
+      ],
+      "patch_generated": true,
+      "guard_ok": true,
+      "guard_reason": "patch applied",
+      "tests_ok": true,
+      "test_output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-cpf5a2jc"
+    },
+    {
+      "case": "case_002_normalize_username",
+      "mode": "doc_rag",
+      "context_count": 0,
+      "context": [],
+      "patch_generated": false,
+      "guard_ok": true,
+      "guard_reason": "no patch generated",
+      "tests_ok": false,
+      "test_output": "FF\n======================================================================\nFAIL: test_empty_becomes_anonymous (test_user_utils.NormalizeUsernameTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-oll7n4x1\\repo\\tests\\test_user_utils.py\", line 11, in test_empty_becomes_anonymous\n    self.assertEqual(normalize_username(\"   \"), \"anonymous\")\nAssertionError: '   ' != 'anonymous'\n-    \n+ anonymous\n\n\n======================================================================\nFAIL: test_trim_and_lowercase (test_user_utils.NormalizeUsernameTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-oll7n4x1\\repo\\tests\\test_user_utils.py\", line 8, in test_trim_and_lowercase\n    self.assertEqual(normalize_username(\"  Alice  \"), \"alice\")\nAssertionError: '  Alice  ' != 'alice'\n-   Alice  \n+ alice\n\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nFAILED (failures=2)",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-oll7n4x1"
+    },
+    {
+      "case": "case_002_normalize_username",
+      "mode": "doc_rag_plus_ast",
+      "context_count": 1,
+      "context": [
+        {
+          "file_path": "user_utils.py",
+          "symbol_name": "normalize_username",
+          "source_type": "code_symbol",
+          "score": 0.6333
+        }
+      ],
+      "patch_generated": true,
+      "guard_ok": true,
+      "guard_reason": "patch applied",
+      "tests_ok": true,
+      "test_output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-en45gqoa"
+    },
+    {
+      "case": "case_003_display_name_fallback",
+      "mode": "no_rag",
+      "context_count": 0,
+      "context": [],
+      "patch_generated": false,
+      "guard_ok": true,
+      "guard_reason": "no patch generated",
+      "tests_ok": false,
+      "test_output": "or: '   ' != 'Guest'\n-    \n+ Guest\n\n\n======================================================================\nFAIL: test_missing_nickname_uses_guest (test_user_profile.PrepareDisplayNameTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-korrj87j\\repo\\tests\\test_user_profile.py\", line 14, in test_missing_nickname_uses_guest\n    self.assertEqual(prepare_display_name({}), \"Guest\")\nAssertionError: '' != 'Guest'\n+ Guest\n\n======================================================================\nFAIL: test_trims_existing_nickname (test_user_profile.PrepareDisplayNameTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-korrj87j\\repo\\tests\\test_user_profile.py\", line 8, in test_trims_existing_nickname\n    self.assertEqual(prepare_display_name({\"nickname\": \"  Alice  \"}), \"Alice\")\nAssertionError: '  Alice  ' != 'Alice'\n-   Alice  \n? --     --\n+ Alice\n\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=3)",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-korrj87j"
+    },
+    {
+      "case": "case_003_display_name_fallback",
+      "mode": "grep_agent",
+      "context_count": 2,
+      "context": [
+        {
+          "file_path": "display_templates.py",
+          "symbol_name": null,
+          "source_type": "code_grep",
+          "score": 5.0
+        },
+        {
+          "file_path": "user_profile.py",
+          "symbol_name": null,
+          "source_type": "code_grep",
+          "score": 5.0
+        }
+      ],
+      "patch_generated": true,
+      "guard_ok": true,
+      "guard_reason": "patch applied",
+      "tests_ok": false,
+      "test_output": "or: '   ' != 'Guest'\n-    \n+ Guest\n\n\n======================================================================\nFAIL: test_missing_nickname_uses_guest (test_user_profile.PrepareDisplayNameTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-p89el6dn\\repo\\tests\\test_user_profile.py\", line 14, in test_missing_nickname_uses_guest\n    self.assertEqual(prepare_display_name({}), \"Guest\")\nAssertionError: '' != 'Guest'\n+ Guest\n\n======================================================================\nFAIL: test_trims_existing_nickname (test_user_profile.PrepareDisplayNameTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-p89el6dn\\repo\\tests\\test_user_profile.py\", line 8, in test_trims_existing_nickname\n    self.assertEqual(prepare_display_name({\"nickname\": \"  Alice  \"}), \"Alice\")\nAssertionError: '  Alice  ' != 'Alice'\n-   Alice  \n? --     --\n+ Alice\n\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=3)",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-p89el6dn"
+    },
+    {
+      "case": "case_003_display_name_fallback",
+      "mode": "token_rag",
+      "context_count": 2,
+      "context": [
+        {
+          "file_path": "user_profile.py",
+          "symbol_name": null,
+          "source_type": "code_token",
+          "score": 0.2892
+        },
+        {
+          "file_path": "display_templates.py",
+          "symbol_name": null,
+          "source_type": "code_token",
+          "score": 0.2236
+        }
+      ],
+      "patch_generated": true,
+      "guard_ok": true,
+      "guard_reason": "patch applied",
+      "tests_ok": false,
+      "test_output": "F.F\n======================================================================\nFAIL: test_blank_nickname_uses_guest (test_user_profile.PrepareDisplayNameTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-4gsrpzt4\\repo\\tests\\test_user_profile.py\", line 11, in test_blank_nickname_uses_guest\n    self.assertEqual(prepare_display_name({\"nickname\": \"   \"}), \"Guest\")\nAssertionError: '   ' != 'Guest'\n-    \n+ Guest\n\n\n======================================================================\nFAIL: test_trims_existing_nickname (test_user_profile.PrepareDisplayNameTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-4gsrpzt4\\repo\\tests\\test_user_profile.py\", line 8, in test_trims_existing_nickname\n    self.assertEqual(prepare_display_name({\"nickname\": \"  Alice  \"}), \"Alice\")\nAssertionError: '  Alice  ' != 'Alice'\n-   Alice  \n? --     --\n+ Alice\n\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-4gsrpzt4"
+    },
+    {
+      "case": "case_003_display_name_fallback",
+      "mode": "ast_rag",
+      "context_count": 3,
+      "context": [
+        {
+          "file_path": "user_profile.py",
+          "symbol_name": "prepare_display_name",
+          "source_type": "code_symbol",
+          "score": 0.2268
+        },
+        {
+          "file_path": "display_templates.py",
+          "symbol_name": "blank_profile_message",
+          "source_type": "code_symbol",
+          "score": 0.1243
+        },
+        {
+          "file_path": "display_templates.py",
+          "symbol_name": "profile_summary_template",
+          "source_type": "code_symbol",
+          "score": 0.0933
+        }
+      ],
+      "patch_generated": true,
+      "guard_ok": true,
+      "guard_reason": "patch applied",
+      "tests_ok": true,
+      "test_output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-9whu8g2x"
+    },
+    {
+      "case": "case_003_display_name_fallback",
+      "mode": "doc_rag",
+      "context_count": 0,
+      "context": [],
+      "patch_generated": false,
+      "guard_ok": true,
+      "guard_reason": "no patch generated",
+      "tests_ok": false,
+      "test_output": "or: '   ' != 'Guest'\n-    \n+ Guest\n\n\n======================================================================\nFAIL: test_missing_nickname_uses_guest (test_user_profile.PrepareDisplayNameTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-2f8gr3y5\\repo\\tests\\test_user_profile.py\", line 14, in test_missing_nickname_uses_guest\n    self.assertEqual(prepare_display_name({}), \"Guest\")\nAssertionError: '' != 'Guest'\n+ Guest\n\n======================================================================\nFAIL: test_trims_existing_nickname (test_user_profile.PrepareDisplayNameTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-2f8gr3y5\\repo\\tests\\test_user_profile.py\", line 8, in test_trims_existing_nickname\n    self.assertEqual(prepare_display_name({\"nickname\": \"  Alice  \"}), \"Alice\")\nAssertionError: '  Alice  ' != 'Alice'\n-   Alice  \n? --     --\n+ Alice\n\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=3)",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-2f8gr3y5"
+    },
+    {
+      "case": "case_003_display_name_fallback",
+      "mode": "doc_rag_plus_ast",
+      "context_count": 3,
+      "context": [
+        {
+          "file_path": "user_profile.py",
+          "symbol_name": "prepare_display_name",
+          "source_type": "code_symbol",
+          "score": 0.2268
+        },
+        {
+          "file_path": "display_templates.py",
+          "symbol_name": "blank_profile_message",
+          "source_type": "code_symbol",
+          "score": 0.1243
+        },
+        {
+          "file_path": "display_templates.py",
+          "symbol_name": "profile_summary_template",
+          "source_type": "code_symbol",
+          "score": 0.0933
+        }
+      ],
+      "patch_generated": true,
+      "guard_ok": true,
+      "guard_reason": "patch applied",
+      "tests_ok": true,
+      "test_output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-8mufil3b"
+    },
+    {
+      "case": "case_004_empty_title_sentiment",
+      "mode": "no_rag",
+      "context_count": 0,
+      "context": [],
+      "patch_generated": false,
+      "guard_ok": true,
+      "guard_reason": "no patch generated",
+      "tests_ok": false,
+      "test_output": "----------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-hhjh3nsl\\repo\\tests\\test_sentiment_pipeline.py\", line 14, in test_empty_title_falls_back_to_body_preview\n    self.assertEqual(build_sentiment_input(item), \"A\" * 80)\nAssertionError: '' != 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA[35 chars]AAAA'\n+ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n\n======================================================================\nFAIL: test_missing_title_keeps_sample_with_body_preview (test_sentiment_pipeline.BuildSentimentInputTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-hhjh3nsl\\repo\\tests\\test_sentiment_pipeline.py\", line 18, in test_missing_title_keeps_sample_with_body_preview\n    self.assertEqual(build_sentiment_input(item), \"Local incident report\")\nAssertionError: '' != 'Local incident report'\n+ Local incident report\n\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nFAILED (failures=3)",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-hhjh3nsl"
+    },
+    {
+      "case": "case_004_empty_title_sentiment",
+      "mode": "grep_agent",
+      "context_count": 2,
+      "context": [
+        {
+          "file_path": "sentiment_pipeline.py",
+          "symbol_name": null,
+          "source_type": "code_grep",
+          "score": 3.0
+        },
+        {
+          "file_path": "dataset_loader.py",
+          "symbol_name": null,
+          "source_type": "code_grep",
+          "score": 2.0
+        }
+      ],
+      "patch_generated": true,
+      "guard_ok": true,
+      "guard_reason": "patch applied",
+      "tests_ok": false,
+      "test_output": "imentInputTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-wbb0xgrq\\repo\\tests\\test_sentiment_pipeline.py\", line 14, in test_empty_title_falls_back_to_body_preview\n    self.assertEqual(build_sentiment_input(item), \"A\" * 80)\nAssertionError: '' != 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA[35 chars]AAAA'\n+ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n\n======================================================================\nFAIL: test_missing_title_keeps_sample_with_body_preview (test_sentiment_pipeline.BuildSentimentInputTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-wbb0xgrq\\repo\\tests\\test_sentiment_pipeline.py\", line 18, in test_missing_title_keeps_sample_with_body_preview\n    self.assertEqual(build_sentiment_input(item), \"Local incident report\")\nAssertionError: None != 'Local incident report'\n\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nFAILED (failures=3)",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-wbb0xgrq"
+    },
+    {
+      "case": "case_004_empty_title_sentiment",
+      "mode": "token_rag",
+      "context_count": 2,
+      "context": [
+        {
+          "file_path": "sentiment_pipeline.py",
+          "symbol_name": null,
+          "source_type": "code_token",
+          "score": 0.1925
+        },
+        {
+          "file_path": "dataset_loader.py",
+          "symbol_name": null,
+          "source_type": "code_token",
+          "score": 0.0675
+        }
+      ],
+      "patch_generated": true,
+      "guard_ok": true,
+      "guard_reason": "patch applied",
+      "tests_ok": false,
+      "test_output": "-----------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-uy935d6c\\repo\\tests\\test_sentiment_pipeline.py\", line 14, in test_empty_title_falls_back_to_body_preview\n    self.assertEqual(build_sentiment_input(item), \"A\" * 80)\nAssertionError: '   ' != 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA[35 chars]AAAA'\n-    \n+ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n\n\n======================================================================\nFAIL: test_uses_trimmed_title_when_present (test_sentiment_pipeline.BuildSentimentInputTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-uy935d6c\\repo\\tests\\test_sentiment_pipeline.py\", line 9, in test_uses_trimmed_title_when_present\n    self.assertEqual(build_sentiment_input(item), \"Policy update\")\nAssertionError: '  Policy update  ' != 'Policy update'\n-   Policy update  \n? --             --\n+ Policy update\n\n\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nFAILED (failures=3)",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-uy935d6c"
+    },
+    {
+      "case": "case_004_empty_title_sentiment",
+      "mode": "ast_rag",
+      "context_count": 3,
+      "context": [
+        {
+          "file_path": "sentiment_pipeline.py",
+          "symbol_name": "build_sentiment_input",
+          "source_type": "code_symbol",
+          "score": 0.1361
+        },
+        {
+          "file_path": "dataset_loader.py",
+          "symbol_name": "normalize_news_item",
+          "source_type": "code_symbol",
+          "score": 0.0709
+        },
+        {
+          "file_path": "dataset_loader.py",
+          "symbol_name": "should_keep_item",
+          "source_type": "code_symbol",
+          "score": 0.0
+        }
+      ],
+      "patch_generated": true,
+      "guard_ok": true,
+      "guard_reason": "patch applied",
+      "tests_ok": false,
+      "test_output": "----------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-eqkng7qf\\repo\\tests\\test_sentiment_pipeline.py\", line 14, in test_empty_title_falls_back_to_body_preview\n    self.assertEqual(build_sentiment_input(item), \"A\" * 80)\nAssertionError: 'unknown' != 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA[35 chars]AAAA'\n- unknown\n+ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n\n\n======================================================================\nFAIL: test_missing_title_keeps_sample_with_body_preview (test_sentiment_pipeline.BuildSentimentInputTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-eqkng7qf\\repo\\tests\\test_sentiment_pipeline.py\", line 18, in test_missing_title_keeps_sample_with_body_preview\n    self.assertEqual(build_sentiment_input(item), \"Local incident report\")\nAssertionError: 'unknown' != 'Local incident report'\n- unknown\n+ Local incident report\n\n\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nFAILED (failures=2)",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-eqkng7qf"
+    },
+    {
+      "case": "case_004_empty_title_sentiment",
+      "mode": "doc_rag",
+      "context_count": 2,
+      "context": [
+        {
+          "file_path": "history_issue_empty_title.md",
+          "symbol_name": null,
+          "source_type": "knowledge_doc",
+          "score": 0.638
+        },
+        {
+          "file_path": "experiment_title_fallback.md",
+          "symbol_name": null,
+          "source_type": "knowledge_doc",
+          "score": 0.5521
+        }
+      ],
+      "patch_generated": false,
+      "guard_ok": true,
+      "guard_reason": "no patch generated",
+      "tests_ok": false,
+      "test_output": "----------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-t6morrby\\repo\\tests\\test_sentiment_pipeline.py\", line 14, in test_empty_title_falls_back_to_body_preview\n    self.assertEqual(build_sentiment_input(item), \"A\" * 80)\nAssertionError: '' != 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA[35 chars]AAAA'\n+ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n\n======================================================================\nFAIL: test_missing_title_keeps_sample_with_body_preview (test_sentiment_pipeline.BuildSentimentInputTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-t6morrby\\repo\\tests\\test_sentiment_pipeline.py\", line 18, in test_missing_title_keeps_sample_with_body_preview\n    self.assertEqual(build_sentiment_input(item), \"Local incident report\")\nAssertionError: '' != 'Local incident report'\n+ Local incident report\n\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nFAILED (failures=3)",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-t6morrby"
+    },
+    {
+      "case": "case_004_empty_title_sentiment",
+      "mode": "doc_rag_plus_ast",
+      "context_count": 5,
+      "context": [
+        {
+          "file_path": "history_issue_empty_title.md",
+          "symbol_name": null,
+          "source_type": "knowledge_doc",
+          "score": 0.638
+        },
+        {
+          "file_path": "experiment_title_fallback.md",
+          "symbol_name": null,
+          "source_type": "knowledge_doc",
+          "score": 0.5521
+        },
+        {
+          "file_path": "sentiment_pipeline.py",
+          "symbol_name": "build_sentiment_input",
+          "source_type": "code_symbol",
+          "score": 0.1361
+        },
+        {
+          "file_path": "dataset_loader.py",
+          "symbol_name": "normalize_news_item",
+          "source_type": "code_symbol",
+          "score": 0.0709
+        },
+        {
+          "file_path": "dataset_loader.py",
+          "symbol_name": "should_keep_item",
+          "source_type": "code_symbol",
+          "score": 0.0
+        }
+      ],
+      "patch_generated": true,
+      "guard_ok": true,
+      "guard_reason": "patch applied",
+      "tests_ok": true,
+      "test_output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+      "work_dir": "C:\\Users\\82157\\AppData\\Local\\Temp\\codecontext-case-rfyaprao"
+    }
+  ]
+}

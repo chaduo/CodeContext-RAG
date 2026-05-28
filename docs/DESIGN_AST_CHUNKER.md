@@ -446,3 +446,127 @@ AST 解析本身很快，但大仓库增量索引需要考虑文件变更。
 面试可讲句：
 
 > 我先用 baseline 证明 AST metadata 能显著提升代码检索定位能力，再把这个能力迁移到 RAGFlow 的 chunker hook 中，形成可落地的 Code RAG 二开方案。
+
+## 11. RAGFlow 接入记录
+
+接入文件：
+
+```text
+项目/ragflow-fork/rag/app/naive.py
+```
+
+接入方式：
+
+```text
+chunk(filename, binary, parser_config, ...)
+  -> 如果 filename 是 .py 且 parser_config.code_ast_chunk 默认为 True
+  -> 调用 _python_ast_symbol_chunks(filename, binary)
+  -> 生成带 metadata 文本头的 Python symbol chunks
+  -> tokenize_chunks(chunks, doc, ...)
+  -> 进入 RAGFlow 原有 embedding / indexing / retrieval 链路
+```
+
+当前没有改 RAGFlow 的索引 schema，而是把 metadata 先写进 chunk 文本：
+
+````text
+File: sample.py
+Symbol: Agent.run
+Type: method
+Lines: 2-3
+ParentClass: Agent
+
+```python
+def run(self):
+    ...
+```
+````
+
+这样做的原因：
+
+- 风险小：不需要改 Elasticsearch/Infinity 字段定义。
+- 兼容强：`content_with_weight`、embedding、retrieval、citation 都能直接消费。
+- 可回退：语法错误、空 symbol 文件、异常情况都回退到 RAGFlow 默认 `TxtParser -> naive_merge -> tokenize_chunks`。
+
+容器验证结果：
+
+```text
+docker-ragflow-cpu-1:/ragflow/rag/app/naive.py
+已包含 _python_ast_symbol_chunks / code_ast_chunk hook
+
+probe 输出：
+chunks 3
+sample.py::Agent       Type: class
+sample.py::Agent.run   Type: method
+sample.py::fetch_data  Type: function
+```
+
+`chunk()` 链路验证：
+
+```text
+callbacks:
+[(0.1, 'Start to parse.'), (0.8, 'Finish parsing with Python AST chunker.')]
+
+chunks: 3
+keys:
+content_ltks
+content_sm_ltks
+content_with_weight
+docnm_kwd
+page_num_int
+position_int
+title_sm_tks
+title_tks
+top_int
+
+content_with_weight 示例：
+File: sample.py
+Symbol: Agent
+Type: class
+Lines: 1-3
+```
+
+fallback 验证：
+
+```text
+输入：
+def broken(:
+    pass
+
+日志：
+WARNING:root:Python AST chunker fallback for broken.py: syntax error: invalid syntax
+
+callbacks:
+[(0.1, 'Start to parse.'), (0.8, 'Finish parsing.')]
+
+结果：
+chunks 1
+回退到 TxtParser 默认文本 chunk。
+```
+
+本次验证指标：
+
+```text
+valid_python_ast_chunks: 3/3
+chunk_dict_generation: pass
+syntax_error_fallback: pass
+```
+
+本次要学会的核心链路：
+
+```text
+RAGFlow 上传文档
+  -> task_executor 调用 parser/chunker
+  -> naive.chunk 负责把原始文件变成 chunks
+  -> tokenize_chunks 生成 content_with_weight/content_ltks
+  -> embedding 对 content_with_weight 向量化
+  -> insert_chunks 写入检索引擎
+  -> 用户 query 检索到 chunk
+  -> answer pipeline 把 chunk context 和 citation 拼进回答
+```
+
+下一步验收：
+
+- 在 RAGFlow UI 重新上传或重新解析一个 `.py` 文件。
+- 查看 chunk 内容是否出现 `File:`、`Symbol:`、`Type:`、`Lines:`。
+- 用问题 `根据知识库回答：Agent 主循环在哪里？` 验证是否能命中函数/方法级信息。
+- 观察日志中是否出现 `Finish parsing with Python AST chunker.`。
